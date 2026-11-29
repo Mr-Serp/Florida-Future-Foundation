@@ -15,7 +15,7 @@ function walk(directory) {
     if (entry.isDirectory()) { walk(file); continue; }
     if (!/\.(html|css|js|json|svg)$/.test(entry.name) || file.includes(path.sep + 'vendor' + path.sep)) continue;
     let text = readFileSync(file, 'utf8').replace(rootUrl, `$1${base}/$2`);
-    text = text.replace(/(["'`])\/(?=["'`#?])/g, `$1${base}/`);
+    if (entry.name.endsWith(".html")) text = text.replace(/((?:href|src)=["'])\/(?=["'#?])/g, `$1${base}/`);
     writeFileSync(file, text);
     if (!entry.name.endsWith('.html')) continue;
     pages++;
