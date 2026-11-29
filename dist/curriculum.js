@@ -94,7 +94,7 @@ const storageKey = moduleCompletionKeys[track];
 const storageNote = document.querySelector('#storage-note');
 let completed = new Set();
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  const saved = JSON.parse(window.phynxtStore.getItem(storageKey) || '[]');
   if (Array.isArray(saved)) {
     completed = new Set(saved.filter(term => Number.isInteger(term) && term >= 1 && term <= courses.length));
   }
@@ -185,16 +185,21 @@ const rows = courses.map(({title, topics, milestone, resources, diagnostic}, ind
     ? 'quantum-gravity-undergraduate-diagnostic-v1-'
     : 'quantum-gravity-diagnostic-v1-') + term;
   try {
-    answer.value = localStorage.getItem(draftKey) || '';
+    answer.value = window.phynxtStore.getItem(draftKey) || '';
   } catch {
     status.textContent = 'Draft storage is unavailable in this browser.';
   }
+  window.addEventListener('phynxt-state', () => {
+    answer.value = window.phynxtStore.getItem(draftKey) || '';
+    handoff.hidden = true;
+    status.textContent = '';
+  });
   answer.addEventListener('input', () => {
     answer.setCustomValidity('');
     handoff.hidden = true;
     status.textContent = '';
     try {
-      localStorage.setItem(draftKey, answer.value);
+      window.phynxtStore.setItem(draftKey, answer.value);
     } catch {
       status.textContent = 'This draft could not be saved in this browser.';
     }
@@ -247,7 +252,7 @@ ${solution}`;
       if (check.checked) weeks.add(week);
       else weeks.delete(week);
       storageNote.textContent = saveProgressList(weekKey, weeks)
-        ? 'Progress is saved in this browser.' : 'Progress could not be saved in this browser.';
+        ? 'See the account saving status above.' : 'Progress could not be saved in this browser.';
       refreshCourse();
     });
   }
@@ -256,7 +261,7 @@ ${solution}`;
     if (checkbox.checked) nextCompleted.add(term);
     else nextCompleted.delete(term);
     storageNote.textContent = saveProgressList(storageKey, nextCompleted)
-      ? 'Progress is saved in this browser.' : 'Progress could not be saved in this browser.';
+      ? 'See the account saving status above.' : 'Progress could not be saved in this browser.';
     completed = readProgressList(storageKey);
     refreshCourse();
     updateProgress();

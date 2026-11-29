@@ -7,7 +7,7 @@ const copyDiagnostic = diagnosticForm.querySelector('.copy');
 const diagnosticDraftKey = 'phynxt-diagnostic-draft-v1-' + diagnosticForm.dataset.course;
 
 try {
-  diagnosticSolutions.value = localStorage.getItem(diagnosticDraftKey) || '';
+  diagnosticSolutions.value = window.phynxtStore.getItem(diagnosticDraftKey) || '';
 } catch {
   diagnosticStatus.textContent = 'Draft storage is unavailable in this browser.';
 }
@@ -17,7 +17,7 @@ diagnosticSolutions.addEventListener('input', () => {
   diagnosticHandoff.hidden = true;
   diagnosticStatus.textContent = '';
   try {
-    localStorage.setItem(diagnosticDraftKey, diagnosticSolutions.value);
+    window.phynxtStore.setItem(diagnosticDraftKey, diagnosticSolutions.value);
   } catch {
     diagnosticStatus.textContent = 'This draft could not be saved in this browser.';
   }
@@ -54,4 +54,10 @@ copyDiagnostic.addEventListener('click', async () => {
     diagnosticMessage.select();
     diagnosticStatus.textContent = 'Copy the selected message, then paste and send it in the review chat.';
   }
+});
+
+window.addEventListener('phynxt-state', () => {
+  diagnosticSolutions.value = window.phynxtStore.getItem(diagnosticDraftKey) || '';
+  diagnosticHandoff.hidden = true;
+  diagnosticStatus.textContent = '';
 });

@@ -121,6 +121,8 @@ function page(title, description, content, isCatalog = false, script = '') {
 <title>${escape(title)} · PhyNXT University</title>
 <link rel="icon" type="image/png" href="/assets/phynxt-icon.png">
 <link rel="stylesheet" href="/curriculum.css">
+<script src="/vendor/supabase-2.119.2.js" defer></script>
+<script src="/student-store.js" defer></script>
 ${script}
 </head>
 <body>

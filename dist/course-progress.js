@@ -6,7 +6,7 @@ const electiveCompletionKey = 'phynxt-electives-completed-v1';
 
 function readProgressList(key) {
   try {
-    const value = JSON.parse(localStorage.getItem(key) || '[]');
+    const value = JSON.parse(window.phynxtStore.getItem(key) || '[]');
     return new Set(Array.isArray(value) ? value : []);
   } catch {
     return new Set();
@@ -15,7 +15,7 @@ function readProgressList(key) {
 
 function saveProgressList(key, values) {
   try {
-    localStorage.setItem(key, JSON.stringify([...values]));
+    window.phynxtStore.setItem(key, JSON.stringify([...values]));
     return true;
   } catch {
     return false;
@@ -42,7 +42,7 @@ function readCourseWeeks(level, term) {
   const previous = previousWeekByCurrentWeek[id];
   if (previous) {
     try {
-      if (localStorage.getItem(key) === null) {
+      if (window.phynxtStore.getItem(key) === null) {
         const oldWeeks = readProgressList('phynxt-weekly-completed-v1-' + id);
         return new Set(previous.flatMap((week, index) => oldWeeks.has(week) && week !== null ? [index + 1] : []));
       }

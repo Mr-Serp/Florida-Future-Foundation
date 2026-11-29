@@ -309,3 +309,7 @@ footer { border-block-start: 1px solid var(--line); border-block-end: 0; padding
 @media (min-width: 761px) {
   .school-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.student-sync { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; padding-block:.85rem; font-size:1rem; }
+.student-sync span { flex:1 1 22rem; }
+.student-sync button { font:inherit; padding:.45rem .7rem; cursor:pointer; }
+.student-sync [hidden] { display:none; }

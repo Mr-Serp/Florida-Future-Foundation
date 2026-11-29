@@ -67,30 +67,13 @@ async function perform(button, operation, fallback) {
   }
 }
 
-function readConfig({url, publishableKey}) {
-  const endpoint = new URL(url);
-  const local = ['127.0.0.1', 'localhost'].includes(endpoint.hostname)
-    && endpoint.port === '54321' && ['127.0.0.1', 'localhost'].includes(location.hostname);
-  if ((endpoint.protocol !== 'https:' && !(local && endpoint.protocol === 'http:'))
-      || endpoint.username || endpoint.password || endpoint.pathname !== '/'
-      || endpoint.search || endpoint.hash || !/^sb_publishable_[\w-]+$/.test(publishableKey)) {
-    throw new Error('Invalid authentication configuration.');
-  }
-  return {endpoint: endpoint.origin, publishableKey};
-}
-
 async function initializeAccount() {
   const params = new URLSearchParams(location.search);
   const code = params.get('code');
   const callbackFailed = params.has('error') || params.has('error_code') || params.has('error_description');
   let auth;
   try {
-    const response = await fetch(new URL('account-config.json', location.href), {cache: 'no-store'});
-    if (!response.ok) throw new Error('Configuration unavailable.');
-    const {endpoint, publishableKey} = readConfig(await response.json());
-    ({auth} = window.supabase.createClient(endpoint, publishableKey, {
-      auth: {flowType: 'pkce', detectSessionInUrl: false},
-    }));
+    ({auth} = await window.phynxtClientPromise);
   } catch {
     history.replaceState(null, '', callbackUrl);
     status.textContent = 'Student accounts are not available yet.';

@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https: http://127.0.0.1:54321 http://localhost:54321; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https: http://127.0.0.1:54321 http://localhost:54321; base-uri 'none'; form-action 'none'">
 <title>Student account · PhyNXT University</title>
 <link rel="icon" type="image/png" href="assets/phynxt-icon.png">
 <link rel="stylesheet" href="curriculum.css">
 <link rel="stylesheet" href="account.css">
 <script src="vendor/supabase-2.119.2.js" defer></script>
+<script src="student-store.js" defer></script>
 <script src="account.js" type="module"></script>
 </head>
 <body>

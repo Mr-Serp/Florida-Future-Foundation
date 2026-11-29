@@ -20,4 +20,4 @@ The output is in `_site/` and is ignored by Git. The build preserves the origina
 
 ## Student accounts
 
-Student login remains inactive until `dist/account-config.json` contains a Supabase project URL and public publishable key. See [AUTHENTICATION.md](AUTHENTICATION.md). Course materials are public; progress and drafts currently remain in each browser.
+The Supabase frontend configuration is connected. Apply the SQL migration and authentication redirect settings in [AUTHENTICATION.md](AUTHENTICATION.md) to enable private per-student cloud progress and draft saving. Guests keep browser-local progress; signed-in changes queue locally if cloud sync is unavailable. Course materials remain public.

@@ -1,26 +1,31 @@
-# Student accounts
+# Student accounts and cloud progress
 
-Supabase Auth handles email verification, passwords, sessions, and password reset. The static frontend keeps a browser session through the Supabase SDK. Verification and recovery use PKCE, so students open those email links in the same browser where they requested them. Course completion and drafts are currently stored in the browser.
+The frontend is configured for the Supabase project `ssjgrnlnmmduynjyuqvn`. The project URL and publishable key in `dist/account-config.json` are public frontend configuration. Never add a secret/service-role key or database password to this repository.
 
-## Connect the hosted backend
+## Finish Supabase setup
 
-1. In the Supabase project, enable the email provider and email confirmation. Set the minimum password length to at least 12 characters. Enable new sign-ups when enrollment opens.
-2. Set the Site URL to the frontend URL. In Authentication → URL Configuration, allow the exact account-page URL. For this deployment, use `https://mr-serp.github.io/PhyNXT-University/account.html`.
-3. Copy the project URL and the `sb_publishable_` key into `dist/account-config.json`. This file is public. Store SMTP credentials in Supabase.
-4. Configure custom SMTP before enrolling users outside the Supabase project team. Verify email confirmation and reset delivery to a student test address.
-5. Publish the frontend, then verify creation, confirmation, sign-in, session restoration after reload, sign-out, and password recovery.
+1. In the project's SQL Editor, run `supabase/migrations/202611290001_student_state.sql` once. It creates the private per-student state table, grants authenticated read/write access, and applies row-level security for each user's own records. Anonymous access is revoked.
+2. Under Authentication → URL Configuration, set Site URL to `https://mr-serp.github.io/PhyNXT-University/` and add the exact redirect URL `https://mr-serp.github.io/PhyNXT-University/account.html`.
+3. Enable email confirmation and a minimum password length of 12. Configure custom SMTP for student enrollment beyond your Supabase team, then verify email delivery.
+4. Create and verify a student account through the account page. PKCE confirmation/recovery links must open in the browser where requested.
+5. Mark a weekly assignment complete and write a draft. Wait for the account save status, then sign in in another browser and confirm both appear. Sign in with a different account and confirm the first student's work is absent.
 
-With empty configuration, the account page displays an availability message. GitHub Pages serves the course files publicly.
+## Saving behavior
 
-## Local backend
+`dist/student-store.js` shares one Supabase client with the account page. All pages initialize the store before enabling existing progress controls. Course completion, weekly completion, diagnostic solutions, and test-out drafts use this store. The client reads only the authenticated user's rows; database policies enforce ownership independently of browser code.
 
-Start the stack with the Supabase CLI using `supabase start`. Serve `dist` on `http://127.0.0.1:8000` and use the local API URL and publishable key in a local copy of `account-config.json`. Open Supabase’s local email inbox to test confirmation and recovery. Keep local settings out of the hosted deployment.
+Signed-in changes are durably queued in a cache scoped to that student's UUID, then debounced and uploaded by key. Failed changes survive reload and retry when the page regains focus, the browser reconnects, or the student presses Sync now. Saving states distinguish cloud success from device-only storage. Signing out or switching accounts clears the in-memory view and reloads the appropriate account or guest view; late requests cannot replace another account's screen.
 
-## Move to GitHub Pages
+Each state key is a course/week completion list or a draft. Concurrent writes to the same key use the last database write; this does not merge simultaneous edits to the same draft or list. Reload, page focus, and Sync now fetch newer cloud state. Live collaborative editing is not provided.
 
-Publish the static frontend separately from Supabase. Add the exact new `account.html` URL to the allowed redirects and update the Site URL. The account page uses relative URLs so the callback includes a repository prefix where applicable. The Pages build (`node scripts/build-pages.mjs`) updates root-relative curriculum asset and page links for `/PhyNXT-University/`.
+Guest work remains in the browser. The explicit Import guest progress and drafts action merges completion lists and copies drafts only when the account has no saved text for that key. It does not delete guest data. Students on shared computers should import only their own guest work.
 
-Files published on GitHub Pages are served as static content. Keep private records in the backend and enforce per-user access there when adding them. Authentication does not change the visibility of static course files.
+Local storage is a cache/queue, not the sole signed-in store. Drafts remain cached on the device after sign-out, scoped to the account; signing out removes the session but does not erase the browser's stored data. Do not use shared browser profiles for sensitive work.
 
-[Supabase Auth configuration](https://supabase.com/docs/guides/auth/general-configuration) · [Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls) · [Custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+Progress on the old ChatGPT Sites origin cannot be read by the GitHub Pages origin. That requires a separate export/import workflow.
 
+## Verification
+
+Run `node --test tests/student-store.test.mjs` and `node scripts/build-pages.mjs`. Tests simulate separate browsers, account isolation, explicit import, failed sync/reload retry, storage exhaustion, and late responses after sign-out. Real email delivery, live student sync, and database ownership enforcement must also be verified against the configured project after applying the migration.
+
+GitHub Pages publishes course files publicly. Student authentication protects database records, not static course files.

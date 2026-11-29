@@ -39,16 +39,21 @@ function initializeExam({title, placement, back, prompts}) {
   const status = document.querySelector('#exam-status');
   const draftKey = 'phynxt-test-out-draft-v1-' + examId;
   try {
-    solution.value = localStorage.getItem(draftKey) || '';
+    solution.value = window.phynxtStore.getItem(draftKey) || '';
   } catch {
     status.textContent = 'Draft storage is unavailable in this browser.';
   }
+  window.addEventListener('phynxt-state', () => {
+    solution.value = window.phynxtStore.getItem(draftKey) || '';
+    handoff.hidden = true;
+    status.textContent = '';
+  });
   solution.addEventListener('input', () => {
     solution.setCustomValidity('');
     handoff.hidden = true;
     status.textContent = '';
     try {
-      localStorage.setItem(draftKey, solution.value);
+      window.phynxtStore.setItem(draftKey, solution.value);
     } catch {
       status.textContent = 'This draft could not be saved in this browser.';
     }
