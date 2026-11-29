@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https: http://127.0.0.1:54321 http://localhost:54321; base-uri 'none'; form-action 'none'">
+<title>Student account · PhyNXT University</title>
+<link rel="icon" type="image/png" href="assets/phynxt-icon.png">
+<link rel="stylesheet" href="curriculum.css">
+<link rel="stylesheet" href="account.css">
+<script src="vendor/supabase-2.119.2.js" defer></script>
+<script src="account.js" type="module"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="./"><img class="brand-logo" src="assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a>
+  <nav aria-label="Main navigation"><a href="course-of-study.html">Course of Study</a><a href="courses.html">Courses</a><a href="references.html">Reference</a><a href="account.html" aria-current="page">Account</a></nav>
+</div></header>
+<main class="wrap account-page" id="main-content">
+  <h1>Student account</h1>
+  <p id="account-status" role="status" aria-live="polite">Checking account availability…</p>
+  <noscript><p>Enable JavaScript to use your student account.</p></noscript>
+  <section id="access-panel" class="box account-card" hidden>
+    <h2 id="access-title">Sign in</h2>
+    <form id="access-form" method="post">
+      <label for="account-email">Email</label>
+      <input id="account-email" type="email" name="email" autocomplete="email" maxlength="254" required>
+      <div id="password-field">
+        <label for="account-password">Password</label>
+        <input id="account-password" type="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="action" id="access-submit">Sign in</button>
+    </form>
+    <div class="account-options">
+      <button type="button" class="account-link" data-mode="signin" hidden>Back to sign in</button>
+      <button type="button" class="account-link" data-mode="signup">Create an account</button>
+      <button type="button" class="account-link" data-mode="request">Forgot password?</button>
+    </div>
+  </section>
+  <section id="recovery-panel" class="box account-card" hidden>
+    <h2>Choose a new password</h2>
+    <form id="recovery-form" method="post">
+      <label for="new-password">New password</label>
+      <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="note">Use at least 12 characters.</p>
+      <button type="submit" class="action">Save new password</button>
+    </form>
+  </section>
+  <section id="session-panel" class="box account-card" hidden>
+    <h2>Signed in</h2>
+    <p id="session-email"></p>
+    <div class="account-options">
+      <a class="action" href="courses.html">Browse courses</a>
+      <button type="button" class="quiet" id="sign-out">Sign out</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

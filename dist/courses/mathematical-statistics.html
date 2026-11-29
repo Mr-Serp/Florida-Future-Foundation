@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sampling distributions, estimation, confidence intervals, and hypothesis testing.">
+<title>Mathematical Statistics · PhyNXT University</title>
+<link rel="icon" type="image/png" href="/assets/phynxt-icon.png">
+<link rel="stylesheet" href="/curriculum.css">
+<script src="/course-progress.js" defer></script>
+<script src="/diagnostic-review.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><nav aria-label="Main navigation"><a href="/course-of-study.html">Course of Study</a><a href="/courses.html">Courses</a><a href="/references.html">Reference</a><a href="../account.html">Account</a></nav></div></header>
+<main id="main-content">
+<div class="wrap breadcrumbs"><nav aria-label="Breadcrumb"><a href="/schools/mathematics.html">Emmy Noether School of Mathematics</a></nav></div>
+<section class="wrap page-heading course-heading">
+  <p class="stats">1109 · Undergraduate Mathematics</p>
+  <h1>Mathematical Statistics</h1>
+  <div class="course-progress" data-course-progress="mathematical-statistics">
+    <span class="percentage">0% complete</span>
+    <progress max="100" value="0" aria-label="Mathematical Statistics study progress"></progress>
+  </div>
+  <p class="lede">Sampling distributions, estimation, confidence intervals, and hypothesis testing.</p>
+</section>
+<div class="wrap catalog">
+  <section class="box">
+    <h2>Course guide</h2>
+    <p><strong>Recommended preparation.</strong> Probability Theory (1108), single-variable calculus, and basic programming in Python or R.</p>
+    <p>By the end of the course, you should be able to:</p>
+    <ul><li>Derive sampling distributions and evaluate estimators for bias, variance, and mean squared error.</li><li>Construct and interpret confidence intervals, hypothesis tests, and regression estimates under stated assumptions.</li><li>Use reproducible simulation to measure coverage, power, and sensitivity to model misspecification.</li></ul>
+    <p>Reading and examples are available in <a href="https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/">MIT OpenCourseWare · Statistics for Applications</a>. Use the weekly topics to locate the corresponding sections.</p>
+  </section>
+  <section class="box">
+    <h2>Diagnostic and exams</h2>
+    <ul>
+      <li><a href="/worksheets/mathematics/1109/diagnostic.pdf">Diagnostic PDF</a> · Before Week 1</li>
+      <li><a href="/worksheets/mathematics/1109/midterm.pdf">Midterm PDF</a> · After Week 7</li>
+      <li><a href="/worksheets/mathematics/1109/final.pdf">Final PDF</a> · After Week 14</li>
+      <li><a href="/test-out.html?course=mathematical-statistics">Comprehensive test-out exam</a> · Includes a grading rubric and review form</li>
+    </ul>
+    <form class="submission" id="diagnostic-review-form" data-course="mathematical-statistics" data-title="1109 Mathematical Statistics" data-prompts="[&quot;For independent Bernoulli observations with success probability p, derive the mean and variance of the sample proportion.&quot;,&quot;Draw two independent observations uniformly from [0,1]. Find the probability that their maximum is at most 0.7.&quot;,&quot;An exponential observation with rate λ has density λ exp(−λx) for x &gt; 0. Write the likelihood for observations 1, 2, and 4, and differentiate its logarithm.&quot;,&quot;Explain how the standard deviation of a population differs from the standard error of a sample mean.&quot;]">
+      <label for="diagnostic-solutions"><strong>Your numbered diagnostic solutions</strong></label>
+      <textarea id="diagnostic-solutions" rows="6" required aria-describedby="diagnostic-help"></textarea>
+      <p class="note" id="diagnostic-help">Prepare a review message, then paste and send it in the Graduate Thesis Work chat.</p>
+      <button class="action" type="submit">Prepare for review</button>
+      <output class="note submission-status" role="status"></output>
+      <div class="handoff" hidden>
+        <label for="diagnostic-message">Review message</label>
+        <textarea id="diagnostic-message" rows="5" readonly></textarea>
+        <button class="quiet copy" type="button">Copy review message</button>
+        <a class="quiet chat-link" href="https://chatgpt.com/c/6b0b4f84-aeb0-83e9-9968-0cd95a440aa1" target="_blank" rel="noopener">Open review chat</a>
+      </div>
+    </form>
+    <label class="check"><input type="checkbox" data-elective-completion="mathematical-statistics">Mark course complete after final or test-out review</label>
+    <p class="note" id="elective-save-status" role="status"></p>
+  </section>
+  <section>
+    <h2>Weekly problem sets</h2>
+    <p>Write the mathematical argument first, then use a computation or an independent check where requested. Mark each finished set to track progress.</p>
+
+      <details>
+        <summary><span class="term">Week 1</span><span class="course-title">Sampling distributions</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Distinguish a parameter, an observed statistic, and the sampling distribution of that statistic.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-01.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="1">Mark Week 1 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 2</span><span class="course-title">Bias, variance, and mean squared error</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Judge an estimator by the loss it incurs across repeated samples.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-02.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="2">Mark Week 2 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 3</span><span class="course-title">Methods of moments and maximum likelihood</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Compare matching sample moments with optimizing the likelihood.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-03.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="3">Mark Week 3 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 4</span><span class="course-title">Sufficiency and information</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Identify what the likelihood retains about a parameter and quantify its local curvature.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-04.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="4">Mark Week 4 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 5</span><span class="course-title">Exact confidence intervals</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Invert a pivot and interpret confidence as a repeated-sampling property.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-05.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="5">Mark Week 5 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 6</span><span class="course-title">Large-sample intervals</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>State the approximation behind an interval and diagnose where it fails.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-06.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="6">Mark Week 6 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 7</span><span class="course-title">Resampling and bootstrap</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Match the resampling unit to the data-generating process.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-07.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="7">Mark Week 7 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 8</span><span class="course-title">Hypothesis tests and p-values</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Specify the null distribution and choose the tail before inspecting the data.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-08.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="8">Mark Week 8 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 9</span><span class="course-title">Power and likelihood ratios</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Use the alternative distribution to quantify the chance of detecting a specified effect.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-09.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="9">Mark Week 9 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 10</span><span class="course-title">Comparing two samples</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Distinguish paired designs from independent samples and allow unequal variances.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-10.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="10">Mark Week 10 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 11</span><span class="course-title">Simple linear regression</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Derive fitted coefficients from squared residuals and check the error model.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-11.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="11">Mark Week 11 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 12</span><span class="course-title">Regression inference and diagnostics</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Distinguish uncertainty about a mean response from uncertainty about a new observation.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-12.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="12">Mark Week 12 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 13</span><span class="course-title">Multiple comparisons</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Control a family error rate by declaring the family of tests in advance.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-13.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="13">Mark Week 13 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 14</span><span class="course-title">Inference under misspecification</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Distinguish finite-sample model guarantees from empirical robustness.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1109/week-14.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="14">Mark Week 14 complete</label>
+        </div>
+      </details>
+  </section>
+  <section class="box">
+    <h2>Research project</h2>
+    <h3>Which confidence intervals keep their promises?</h3>
+    <p>Run a simulation study comparing Wald and Wilson intervals for a binomial proportion and the t interval for a population mean under normal and skewed sampling.</p>
+    <ol><li>By Week 5, define nominal coverage, interval width, expected failure cases, and a parameter and sample-size grid.</li><li>By Week 10, benchmark binomial coverage against an exact sum and pilot the continuous simulation. Choose enough replicates to report Monte Carlo uncertainty.</li><li>In Week 14, submit a reproducible Python or R notebook and a 3–5 page report with coverage and width plots, assumptions, and a recommendation tied to the evidence.</li></ol>
+    <p><strong>Assessment.</strong> Model and derivations 30%, validation and uncertainty 30%, reproducibility 20%, interpretation 20%.</p>
+  </section>
+</div>
+</main>
+<footer><div class="wrap footer-content"><a class="brand" href="/"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><a href="/course-of-study.html">Course of Study</a></div></footer>
+</body>
+</html>

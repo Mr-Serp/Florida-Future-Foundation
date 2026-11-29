@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Approximation, numerical linear algebra, root finding, integration, and error analysis.">
+<title>Numerical Analysis · PhyNXT University</title>
+<link rel="icon" type="image/png" href="/assets/phynxt-icon.png">
+<link rel="stylesheet" href="/curriculum.css">
+<script src="/course-progress.js" defer></script>
+<script src="/diagnostic-review.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><nav aria-label="Main navigation"><a href="/course-of-study.html">Course of Study</a><a href="/courses.html">Courses</a><a href="/references.html">Reference</a><a href="../account.html">Account</a></nav></div></header>
+<main id="main-content">
+<div class="wrap breadcrumbs"><nav aria-label="Breadcrumb"><a href="/schools/mathematics.html">Emmy Noether School of Mathematics</a></nav></div>
+<section class="wrap page-heading course-heading">
+  <p class="stats">1110 · Undergraduate Mathematics</p>
+  <h1>Numerical Analysis</h1>
+  <div class="course-progress" data-course-progress="numerical-analysis">
+    <span class="percentage">0% complete</span>
+    <progress max="100" value="0" aria-label="Numerical Analysis study progress"></progress>
+  </div>
+  <p class="lede">Approximation, numerical linear algebra, root finding, integration, and error analysis.</p>
+</section>
+<div class="wrap catalog">
+  <section class="box">
+    <h2>Course guide</h2>
+    <p><strong>Recommended preparation.</strong> Single-variable calculus through series, linear algebra through eigenvalues, and basic Python or R programming. Review first-order differential equations before Week 12.</p>
+    <p>By the end of the course, you should be able to:</p>
+    <ul><li>Separate conditioning, discretization error, roundoff, and algorithmic stability.</li><li>Implement and analyze methods for roots, interpolation, quadrature, linear systems, and initial-value problems.</li><li>Use analytic benchmarks, convergence studies, and cost measurements to evaluate numerical models.</li></ul>
+    <p>Reading and examples are available in <a href="https://fncbook.com/python/">Driscoll &amp; Braun · Fundamentals of Numerical Computation, Python edition</a>. Use the weekly topics to locate the corresponding sections.</p>
+  </section>
+  <section class="box">
+    <h2>Diagnostic and exams</h2>
+    <ul>
+      <li><a href="/worksheets/mathematics/1110/diagnostic.pdf">Diagnostic PDF</a> · Before Week 1</li>
+      <li><a href="/worksheets/mathematics/1110/midterm.pdf">Midterm PDF</a> · After Week 7</li>
+      <li><a href="/worksheets/mathematics/1110/final.pdf">Final PDF</a> · After Week 14</li>
+      <li><a href="/test-out.html?course=numerical-analysis">Comprehensive test-out exam</a> · Includes a grading rubric and review form</li>
+    </ul>
+    <form class="submission" id="diagnostic-review-form" data-course="numerical-analysis" data-title="1110 Numerical Analysis" data-prompts="[&quot;Expand exp(x) about zero through degree two and give the leading omitted term.&quot;,&quot;Solve the system x + 2y = 1 and 3x + 4y = 2. Verify both equations.&quot;,&quot;Starting at x = 1, perform two Newton updates for x² = 2.&quot;,&quot;Explain why subtracting positive floating-point numbers that are nearly equal can lose relative accuracy.&quot;]">
+      <label for="diagnostic-solutions"><strong>Your numbered diagnostic solutions</strong></label>
+      <textarea id="diagnostic-solutions" rows="6" required aria-describedby="diagnostic-help"></textarea>
+      <p class="note" id="diagnostic-help">Prepare a review message, then paste and send it in the Graduate Thesis Work chat.</p>
+      <button class="action" type="submit">Prepare for review</button>
+      <output class="note submission-status" role="status"></output>
+      <div class="handoff" hidden>
+        <label for="diagnostic-message">Review message</label>
+        <textarea id="diagnostic-message" rows="5" readonly></textarea>
+        <button class="quiet copy" type="button">Copy review message</button>
+        <a class="quiet chat-link" href="https://chatgpt.com/c/6b0b4f84-aeb0-83e9-9968-0cd95a440aa1" target="_blank" rel="noopener">Open review chat</a>
+      </div>
+    </form>
+    <label class="check"><input type="checkbox" data-elective-completion="numerical-analysis">Mark course complete after final or test-out review</label>
+    <p class="note" id="elective-save-status" role="status"></p>
+  </section>
+  <section>
+    <h2>Weekly problem sets</h2>
+    <p>Write the mathematical argument first, then use a computation or an independent check where requested. Mark each finished set to track progress.</p>
+
+      <details>
+        <summary><span class="term">Week 1</span><span class="course-title">Floating point and cancellation</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Separate absolute error, relative error, roundoff, and cancellation.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-01.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="1">Mark Week 1 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 2</span><span class="course-title">Conditioning and stability</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Distinguish sensitivity of a problem from the error introduced by its algorithm.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-02.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="2">Mark Week 2 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 3</span><span class="course-title">Root finding by bisection</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Maintain a sign change and use the interval width as a certified error bound.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-03.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="3">Mark Week 3 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 4</span><span class="course-title">Newton and secant methods</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Compare fast local convergence with the reliability of a bracket.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-04.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="4">Mark Week 4 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 5</span><span class="course-title">Polynomial interpolation</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Construct an interpolant and account for node placement when estimating error.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-05.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="5">Mark Week 5 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 6</span><span class="course-title">Numerical differentiation</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Choose step size by balancing truncation error against roundoff.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-06.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="6">Mark Week 6 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 7</span><span class="course-title">Numerical integration</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Track the leading quadrature error and distinguish local from composite accuracy.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-07.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="7">Mark Week 7 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 8</span><span class="course-title">Direct linear solvers</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Use elimination with pivoting and separate residual from forward error.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-08.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="8">Mark Week 8 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 9</span><span class="course-title">Least squares and QR</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Treat least squares as projection and avoid unnecessary degradation of conditioning.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-09.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="9">Mark Week 9 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 10</span><span class="course-title">Iterative linear solvers</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Study convergence through an iteration matrix or contraction bound.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-10.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="10">Mark Week 10 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 11</span><span class="course-title">Eigenvalues and the power method</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Relate the observed convergence rate to the spectral gap and starting vector.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-11.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="11">Mark Week 11 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 12</span><span class="course-title">Initial-value problems and explicit methods</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Distinguish one-step truncation error from accumulated error.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-12.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="12">Mark Week 12 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 13</span><span class="course-title">Absolute stability and stiffness</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Analyze stability using the amplification factor on exponential decay.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-13.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="13">Mark Week 13 complete</label>
+        </div>
+      </details>
+      <details>
+        <summary><span class="term">Week 14</span><span class="course-title">Error budgets for a model</span><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="assignment-body">
+          <p>Validate an end-to-end calculation by quantifying separate numerical error sources.</p>
+          <p class="note">5 problems · Estimated time 60–120 minutes</p>
+          <a class="quiet" href="/worksheets/mathematics/1110/week-14.pdf">Open problem set PDF</a>
+          <label class="check"><input type="checkbox" data-elective-week="14">Mark Week 14 complete</label>
+        </div>
+      </details>
+  </section>
+  <section class="box">
+    <h2>Research project</h2>
+    <h3>Benchmark a pendulum period solver</h3>
+    <p>Model an undamped pendulum in units where its small-angle angular frequency is 1. Use the small-angle period of 2π as a limiting check and compare finite-amplitude periods from ODE time stepping and energy-based quadrature.</p>
+    <ol><li>By Week 5, derive the equation of motion and energy invariant. Define the event used to measure the period and select initial angles from the small-angle regime through 150 degrees.</li><li>By Week 10, derive the period integral from energy conservation and regularize its turning-point endpoint by substitution. Validate the quadrature and plan the ODE convergence study.</li><li>In Week 14, submit a reproducible Python or R notebook and a 3–5 page report with period and energy-error plots, refinement and runtime comparisons, and a quantified error budget.</li></ol>
+    <p><strong>Assessment.</strong> Mathematical model 30%, numerical verification 35%, reproducibility 20%, interpretation 15%.</p>
+  </section>
+</div>
+</main>
+<footer><div class="wrap footer-content"><a class="brand" href="/"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><a href="/course-of-study.html">Course of Study</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+.university-home {
+  --campus-paper: #f9f7f1;
+  --display: Georgia, "Times New Roman", serif;
+  background: var(--campus-paper);
+  color: var(--ink);
+}
+.university-home .wrap { width: min(1200px, calc(100% - 5rem)); }
+.skip-link {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  z-index: 5;
+  transform: translateY(-200%);
+  background: white;
+  padding: .5rem .75rem;
+}
+.skip-link:focus { transform: none; }
+.university-header { background: var(--campus-paper); border: 0; }
+.university-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+  gap: 1rem 2rem;
+  padding-block: .65rem;
+}
+.university-header .brand-logo {
+  width: clamp(10rem, 20vw, 14rem);
+}
+.university-top nav { column-gap: clamp(1rem, 4vw, 2.75rem); }
+.university-top nav a, .university-footer nav a {
+  color: var(--accent);
+  font-size: .96rem;
+  text-decoration: none;
+}
+.university-top nav a:hover, .university-footer nav a:hover { text-decoration: underline; }
+.campus-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, 72vh, 46rem);
+  isolation: isolate;
+  color: white;
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(90deg, rgb(39 32 30 / 96%) 0%, rgb(39 32 30 / 82%) 35%, rgb(39 32 30 / 32%) 66%, rgb(39 32 30 / 5%) 100%),
+    url("assets/phynxt-campus.webp");
+  background-position: center;
+  background-size: cover;
+}
+.campus-copy { padding-block: 5rem; }
+.campus-copy h1, .study-intro h2, .research-copy h2, .university-tracks h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.campus-copy h1 {
+  max-width: 17ch;
+  font-size: clamp(3.5rem, 7.2vw, 7rem);
+  line-height: .96;
+  margin-bottom: 1.6rem;
+}
+.campus-copy p { max-width: 50ch; color: #f8f7f4; font-size: clamp(1rem, 2vw, 1.18rem); }
+.campus-actions, .path-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .95rem 1.3rem;
+  margin-top: 1.65rem;
+}
+.university-button {
+  display: inline-block;
+  padding: .72rem 1.05rem;
+  font-weight: 760;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: var(--sunburst-orange);
+  color: var(--ink);
+}
+.university-button:hover { background: var(--orange-hover); color: var(--ink); }
+.hero-text-link { color: white; font-weight: 680; }
+.hero-text-link:hover { color: var(--sunburst-orange); }
+.campus-hero :focus-visible { outline-color: var(--sunburst-orange); }
+.campus-caption {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: 1rem;
+  margin: 0;
+  padding: .22rem .52rem;
+  background: var(--ink);
+  color: white;
+  font-size: .79rem;
+}
+.study-section { padding-block: clamp(2.5rem, 7vw, 5.1rem); }
+.study-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding-bottom: 1.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.study-intro h2, .research-copy h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.study-intro p, .study-intro h2 { margin: 0; }
+.study-intro p, .university-tracks article > p:not(.track-name), .research-copy > p:not(.track-name) { color: var(--muted); }
+.university-tracks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-start: 1.55rem;
+}
+.university-tracks article {
+  display: flex;
+  flex-direction: column;
+  padding: .75rem clamp(.9rem, 2.5vw, 2.2rem);
+  border-inline-start: 1px solid var(--line);
+}
+.university-tracks article:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.university-tracks article:last-child { padding-inline-end: 0; }
+.track-name { color: var(--accent); font-weight: 750; }
+.university-tracks h3 { font-size: clamp(1.45rem, 2.6vw, 2.1rem); }
+.university-tracks article a { margin-top: auto; width: fit-content; font-weight: 700; }
+.research-feature {
+  background: #f8ece5;
+  border-block: 1px solid var(--line);
+}
+.research-feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 6vw, 4.6rem);
+}
+.research-copy p { max-width: 44ch; }
+.dark-button { color: white; background: var(--accent); }
+.dark-button:hover { background: var(--red-hover); color: white; }
+.path-links { margin-top: 1.2rem; }
+.research-model { border-radius: 0; }
+.university-footer { background: var(--campus-paper); border: 0; }
+.university-footer nav { column-gap: 1.4rem; }
+@media (max-width: 760px) {
+  .university-home .wrap { width: calc(100% - 2rem); }
+  .university-top { min-height: 76px; gap: .6rem; }
+  .campus-hero {
+    min-height: 33rem;
+    background-image: linear-gradient(90deg, rgb(39 32 30 / 94%), rgb(39 32 30 / 62%)), url("assets/phynxt-campus.webp");
+    background-position: 64% center;
+  }
+  .study-intro, .research-feature-grid { grid-template-columns: 1fr; }
+  .university-tracks { grid-template-columns: 1fr; }
+  .university-tracks article, .university-tracks article:first-child, .university-tracks article:last-child {
+    border-inline: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 0;
+  }
+  .university-tracks h3 br { display: none; }
+}
+@media (max-width: 470px) {
+  .university-top, .university-footer .footer-content { flex-wrap: wrap; }
+  .university-top nav { column-gap: 1rem; }
+  .university-top nav a, .university-footer nav a { font-size: .88rem; }
+  .campus-copy h1 { font-size: clamp(2.68rem, 12.3vw, 3.6rem); }
+}
+
+@media (min-width: 761px) {
+  .university-schools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .university-schools article:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .university-schools article:nth-child(even) { padding-inline-end: 0; }
+  .university-schools article:nth-child(n + 3) { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+  .university-schools article { padding-bottom: 1.25rem; }
+}

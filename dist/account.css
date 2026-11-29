@@ -1,0 +1,20 @@
+.account-page { padding-block: clamp(2rem, 5vw, 4rem); }
+.account-page h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); }
+.account-card { max-width: 32rem; }
+.account-card h2 { font-size: 1.45rem; }
+.account-card form { display: grid; gap: .65rem; }
+.account-card label { display: block; font-weight: 650; }
+.account-card input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .25rem;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+}
+.account-card form .action { justify-self: start; margin-top: .4rem; }
+.account-options { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-top: 1rem; }
+.account-link { border: 0; background: none; color: var(--accent); padding: .35rem 0; text-decoration: underline; }
+.account-link:hover { color: var(--red-hover); }

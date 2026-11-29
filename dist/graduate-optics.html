@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A graduate Physics study plan in precision optical metrology and femtosecond interferometry at PhyNXT University.">
+<title>Graduate Optics &amp; Precision Metrology · PhyNXT University</title>
+<link rel="icon" type="image/png" href="assets/phynxt-icon.png">
+<link rel="stylesheet" href="curriculum.css">
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./"><img class="brand-logo" src="assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><nav aria-label="Main navigation"><a href="course-of-study.html" aria-current="page">Course of Study</a><a href="courses.html">Courses</a><a href="references.html">Reference</a><a href="account.html">Account</a></nav></div></header>
+<main id="main-content">
+<div class="wrap breadcrumbs"><nav aria-label="Breadcrumb"><a href="schools/physics.html">Richard Feynman School of Physics</a><a href="physics.html">Physics program</a></nav></div>
+<section class="wrap page-heading course-heading">
+  <p class="stats">Graduate Physics · Proposed four-term study path</p>
+  <h1>Graduate Optics &amp; Precision Metrology</h1>
+  <p class="lede">Build a desktop workstation for precision displacement measurements. Use simulation and supervised lab work to study optical delays and characterize femtosecond pulses.</p>
+  <p><strong>Preparation.</strong> Undergraduate electromagnetism and waves, Fourier transforms, linear algebra, computational physics, and basic experimental statistics.</p>
+  <nav class="reference-nav" aria-label="On this page"><a href="#curriculum">Curriculum</a><a href="#desktop-lab">Desktop lab</a><a href="#capstone">Capstone</a><a href="#reading">Reading</a></nav>
+</section>
+
+<div class="wrap catalog">
+  <section aria-labelledby="curriculum">
+    <h2 id="curriculum">Four-term curriculum</h2>
+    <p>Plan for 14 weeks per term at roughly 8–10 hours per week. The linked course pages are catalog shells.</p>
+    <div class="research-grid">
+      <article class="catalog-card" id="term-1">
+        <p class="stats">Term 1 · 9510</p>
+        <h3><a href="courses/graduate-fourier-optics.html">Graduate Wave &amp; Fourier Optics</a></h3>
+        <ul>
+          <li><strong>Weeks 1–4.</strong> Scalar and vector fields, Gaussian beams, polarization, and paraxial approximations.</li>
+          <li><strong>Weeks 5–9.</strong> Fourier propagation, diffraction, spatial filtering, and numerical sampling.</li>
+          <li><strong>Weeks 10–14.</strong> Temporal and spatial coherence, fringe visibility, and model validation.</li>
+        </ul>
+        <p><strong>Milestone.</strong> Reproduce analytic diffraction and visibility benchmarks in Python or R. Show how grid size and sampling change the answer.</p>
+      </article>
+      <article class="catalog-card" id="term-2">
+        <p class="stats">Term 2 · 9511</p>
+        <h3><a href="courses/precision-optical-metrology.html">Precision Optical Metrology</a></h3>
+        <ul>
+          <li><strong>Weeks 1–4.</strong> Phase-to-displacement models, sampling, detector noise, and phase estimation.</li>
+          <li><strong>Weeks 5–9.</strong> Workstation acceptance, reference displacement, phase unwrapping, and residual diagnostics.</li>
+          <li><strong>Weeks 10–14.</strong> Repeatability, hysteresis, drift, noise spectra, and uncertainty propagation.</li>
+        </ul>
+        <p><strong>Milestone.</strong> Characterize a known displacement against an independent reference and report the measurement bandwidth, uncertainty, and drift.</p>
+      </article>
+      <article class="catalog-card" id="term-3">
+        <p class="stats">Term 3 · 9512</p>
+        <h3><a href="courses/ultrafast-optics.html">Ultrafast Optics &amp; Femtosecond Interferometry</a></h3>
+        <ul>
+          <li><strong>Weeks 1–4.</strong> Pulse envelopes, time–bandwidth product, spectral phase, and group delay.</li>
+          <li><strong>Weeks 5–9.</strong> Group-delay dispersion, chirp, delay calibration, and synthetic interferograms.</li>
+          <li><strong>Weeks 10–14.</strong> Analyze autocorrelation and frequency-resolved optical gating (FROG) data. Compare timing and pulse-width estimates.</li>
+        </ul>
+        <p><strong>Milestone.</strong> Fit an ultrafast trace and quantify sensitivity to assumed pulse shape, detector noise, and delay-axis uncertainty. Use synthetic traces with known inputs, published examples, or approved facility data.</p>
+      </article>
+      <article class="catalog-card" id="term-4">
+        <p class="stats">Term 4 · 9513</p>
+        <h3><a href="courses/optical-metrology-research.html">Optical Metrology Research Capstone</a></h3>
+        <ul>
+          <li><strong>Weeks 1–4.</strong> Define the measurands, acceptance criteria, references, and experiment plan.</li>
+          <li><strong>Weeks 5–9.</strong> Collect displacement data, check independent standards, and analyze synthetic, published, or supervised pulse data.</li>
+          <li><strong>Weeks 10–14.</strong> Complete the uncertainty budgets, document limitations, and defend results.</li>
+        </ul>
+        <p><strong>Milestone.</strong> Deliver a lab notebook, reusable analysis code, data with provenance, and a research report.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="desktop-lab">
+    <h2 id="desktop-lab">Build the desktop workstation</h2>
+    <p>Build the mechanical, electrical, and software workstation around a manufacturer-classified Class 1 enclosed displacement instrument. Use the instrument in its documented configuration with the housing and safeguards intact. Any exposed ultrafast beam work belongs at a host lab under its laser safety officer’s approval and supervision. Continue with simulated or published traces when facility access is unavailable. Label any results obtained from simulation.</p>
+    <ol>
+      <li><strong>Model before buying.</strong> Pick a measurand and range. Simulate quadrature phase data with drift, detector noise, and intensity imbalance. Validate the estimator on known displacements before using an instrument.</li>
+      <li><strong>Specify the workstation.</strong> Choose an enclosed instrument with documented data output, a stable base, an independent displacement reference, and temperature logging. Compare the instrument’s bandwidth and calibration record with the project requirements. Assemble the workstation without modifying the optical enclosure.</li>
+      <li><strong>Run acceptance tests.</strong> Record a zero-input baseline. Repeat reference steps in both directions at several amplitudes and record residuals, drift, repeatability, and hysteresis. Identify which effects become larger at longer averaging times.</li>
+      <li><strong>Report usable performance.</strong> Estimate the smallest step you can resolve at a specified bandwidth and averaging time. Separately report bias against the reference and an uncertainty budget covering reference calibration, readout noise, thermal drift, geometry, and air refractive index when applicable.</li>
+    </ol>
+    <p>In an ideal double-pass interferometer in vacuum, phase and mirror travel follow Δφ = 4πΔx/λ, and delay follows Δt = 2Δx/c. At a vacuum wavelength of 633 nm, a 1 nm displacement corresponds to about 0.020 rad. A 1 fs delay increment corresponds to about 150 nm of mirror travel. These are conversion factors. The measured noise, calibration, and pulse response determine what can actually be resolved.</p>
+  </section>
+
+  <section class="box" aria-labelledby="capstone">
+    <h2 id="capstone">Capstone · two independent measurements</h2>
+    <ol>
+      <li><strong>Displacement.</strong> Recover a series of known steps using the desktop instrument. Benchmark blind holdout steps against the independent reference. Include residuals, the noise floor at stated bandwidth, and uncertainty with a stated coverage factor if reporting expanded uncertainty.</li>
+      <li><strong>Ultrafast timing.</strong> Reproduce a pulse-width or group-delay result from a lab trace. Calibrate the delay axis, state the pulse-shape assumptions, and distinguish the measured trace width from the inferred pulse duration. Use a phase-sensitive method such as FROG data for a claim about spectral phase.</li>
+    </ol>
+    <p>Submit raw and processed data, calibration metadata, noise and residual plots, an uncertainty table, and a reproducible Python or R notebook. Compare the measured capabilities with predeclared acceptance criteria and report any shortfall.</p>
+  </section>
+
+  <section class="box" aria-labelledby="reading">
+    <h2 id="reading">Reading and standards</h2>
+    <ul>
+      <li><a href="https://ocw.mit.edu/courses/6-977-ultrafast-optics-spring-2005/">MIT OpenCourseWare · Ultrafast Optics</a></li>
+      <li><a href="https://www.nist.gov/pml/nist-technical-note-1297">NIST Technical Note 1297 · Evaluating and expressing measurement uncertainty</a></li>
+      <li><a href="https://emtoolbox.nist.gov/Wavelength/Ciddor.asp">NIST · Index of refraction of air</a></li>
+      <li><a href="https://doi.org/10.1364/OL.20.000743">Taft et al. · Ultrashort optical waveform measurements using FROG</a></li>
+      <li><a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-6">OSHA Technical Manual · Laser hazards and controls</a></li>
+    </ul>
+  </section>
+</div>
+</main>
+<footer><div class="wrap footer-content"><a class="brand" href="./"><img class="brand-logo" src="assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><a href="course-of-study.html">Course of Study</a></div></footer>
+</body>
+</html>

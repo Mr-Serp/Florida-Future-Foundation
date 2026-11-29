@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practical LaTeX, Python, R, Matplotlib and TensorFlow references for PhyNXT University coursework.">
+<title>Scientific Computing Reference · PhyNXT University</title>
+<link rel="icon" type="image/png" href="/assets/phynxt-icon.png">
+<link rel="stylesheet" href="curriculum.css">
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><nav aria-label="Main navigation"><a href="course-of-study.html">Course of Study</a><a href="courses.html">Courses</a><a href="references.html" aria-current="page">Reference</a><a href="account.html">Account</a></nav></div></header>
+<main class="wrap">
+<section class="page-heading reference-heading">
+  <h1>Scientific Computing Reference</h1>
+  <p class="lede">Write derivations, solve models, and check that your results are reproducible.</p>
+  <nav class="reference-nav" aria-label="Reference sections">
+    <a href="#latex">LaTeX</a><a href="#matplotlib">Matplotlib &amp; pyplot</a><a href="#tensorflow">TensorFlow</a><a href="#tools">Python &amp; R</a><a href="#reproducibility">Reproducibility</a>
+  </nav>
+</section>
+<section class="reference-section" id="latex">
+  <h2>LaTeX</h2>
+  <p>Use <code>\( ... \)</code> for inline mathematics in a LaTeX document and <code>\[ ... \]</code> for an unnumbered display. Use <code>equation</code> and <code>align</code> from <code>amsmath</code> for numbered equations and aligned derivations. In a Markdown notebook, use the math delimiters supported by its renderer, commonly <code>$ ... $</code> and <code>$$ ... $$</code>.</p>
+  <div class="reference-table"><table>
+    <thead><tr><th scope="col">Operation</th><th scope="col">LaTeX source</th></tr></thead>
+    <tbody>
+      <tr><td>Fraction and derivative</td><td><code>\frac{\mathrm{d}x}{\mathrm{d}t}</code></td></tr>
+      <tr><td>Greek letters and grouped indices</td><td><code>\Gamma^{\rho}_{\mu\nu}</code></td></tr>
+      <tr><td>Integral with limits</td><td><code>\int_0^T v(t)\,\mathrm{d}t</code></td></tr>
+      <tr><td>Sum and normalized state</td><td><code>\lvert\psi\rangle = \sum_{n=0}^{N} c_n\lvert n\rangle</code></td></tr>
+      <tr><td>Vector and partial derivative</td><td><code>\nabla\cdot\mathbf{E} = \rho/\varepsilon_0</code></td></tr>
+      <tr><td>Matrix</td><td><code>\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}</code></td></tr>
+    </tbody>
+  </table></div>
+  <pre><code>\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+For an oscillator with mass \(m\) and spring constant \(k\),
+\begin{align}
+  m\ddot{x} &amp;= -kx, \\
+  \omega &amp;= \sqrt{k/m}, \\
+  x(t) &amp;= A \cos(\omega t + \phi).
+\end{align}
+\end{document}</code></pre>
+  <p>Group multi-character exponents and subscripts with braces. Use commands such as <code>\sin</code>, <code>\exp</code> and <code>\mathrm{d}</code> for functions and differentials.</p>
+  <p><a href="https://www.latex-project.org/help/documentation/">LaTeX Project documentation</a> · <a href="https://ctan.org/pkg/amsmath">AMS math package</a></p>
+</section>
+<section class="reference-section" id="matplotlib">
+  <h2>Matplotlib and pyplot</h2>
+  <p><code>matplotlib.pyplot</code> creates figures and manages display. For coursework figures, start with <code>fig, ax = plt.subplots()</code> and call methods on the <code>Axes</code> object so the intended panel is explicit. Label axes with units and use consistent axes when comparing models.</p>
+  <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0.0, 6.0, 301)  # seconds
+omega = 2.0                     # rad / s
+x = np.cos(omega * t)           # meters
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(t, x, label=r"$x(t)=\cos(\omega t)$")
+ax.set(xlabel="Time (s)", ylabel="Displacement (m)")
+ax.legend()
+fig.savefig("oscillator.pdf")
+plt.show()</code></pre>
+  <div class="reference-table"><table>
+    <thead><tr><th scope="col">Task</th><th scope="col">Methods</th></tr></thead>
+    <tbody>
+      <tr><td>Observations and uncertainty</td><td><code>ax.scatter</code>, <code>ax.errorbar</code>, <code>ax.fill_between</code></td></tr>
+      <tr><td>Convergence and residuals</td><td><code>ax.loglog</code>, <code>ax.semilogy</code>, <code>ax.axhline</code></td></tr>
+      <tr><td>Field or image data</td><td><code>ax.pcolormesh</code>, <code>ax.imshow</code>, <code>fig.colorbar</code></td></tr>
+      <tr><td>Export</td><td><code>fig.savefig("figure.pdf")</code> for vector plots or <code>fig.savefig("figure.png", dpi=300)</code> for a raster copy</td></tr>
+    </tbody>
+  </table></div>
+  <p>Use a raw Python string with dollar delimiters for Matplotlib’s Mathtext. For convergence plots, plot absolute error and label the reference slope or expected order.</p>
+  <p><a href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib quick start</a> · <a href="https://matplotlib.org/stable/api/pyplot_summary.html">pyplot API</a> · <a href="https://matplotlib.org/stable/users/explain/text/mathtext.html">Mathtext</a></p>
+</section>
+<section class="reference-section" id="tensorflow">
+  <h2>TensorFlow</h2>
+  <p>Use TensorFlow for automatic differentiation, trainable models, or batched tensor workloads. For the deterministic ODE and quadrature assignments, begin with SciPy or R solvers. Benchmark learned models against those baselines.</p>
+  <pre><code>import tensorflow as tf
+
+# Force from a differentiable harmonic potential U(x) = k x² / 2.
+x = tf.Variable([0.25, 0.50], dtype=tf.float64)
+k = tf.constant(8.0, dtype=tf.float64)
+with tf.GradientTape() as tape:
+    total_potential = tf.reduce_sum(0.5 * k * x**2)
+
+force = -tape.gradient(total_potential, x)
+tf.debugging.assert_near(force, -k * x)</code></pre>
+  <ul>
+    <li>Check tensor axes and dtypes before fitting. Use explicit <code>float64</code> where the numerical error budget needs it and the hardware supports it.</li>
+    <li>Define a Keras model, compile it with a loss and metric, train with <code>model.fit</code>, then assess held-out inputs with <code>model.evaluate</code>. For time series, split by trajectory or time block when adjacent observations are correlated.</li>
+    <li>Report error in physical units and examine behavior at boundaries. Save the exact split, model settings, seed, and package versions with the result.</li>
+  </ul>
+  <p><a href="https://www.tensorflow.org/install/pip">Installation and hardware support</a> · <a href="https://www.tensorflow.org/guide/autodiff">Automatic differentiation</a> · <a href="https://www.tensorflow.org/guide/keras/training_with_built_in_methods">Keras training and evaluation</a></p>
+</section>
+<section class="reference-section" id="tools">
+  <h2>Core tools for Python and R</h2>
+  <div class="reference-table"><table>
+    <thead><tr><th scope="col">Use</th><th scope="col">Python</th><th scope="col">R</th></tr></thead>
+    <tbody>
+      <tr><td>Arrays and linear systems</td><td><a href="https://numpy.org/doc/stable/user/quickstart.html">NumPy</a> · <code>array</code>, <code>linalg.solve</code>, <code>linalg.eigh</code></td><td><a href="https://cran.r-project.org/manuals.html">Base R</a> · <code>matrix</code>, <code>solve</code>, <code>eigen</code></td></tr>
+      <tr><td>Integration and dynamics</td><td><a href="https://docs.scipy.org/doc/scipy/tutorial/">SciPy</a> · <code>quad</code>, <code>solve_ivp</code>, <code>root_scalar</code></td><td><a href="https://cran.r-project.org/package=deSolve">deSolve</a> and base R · <code>ode</code>, <code>integrate</code>, <code>uniroot</code></td></tr>
+      <tr><td>Symbolic verification</td><td><a href="https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html">SymPy</a> · <code>diff</code>, <code>series</code>, <code>lambdify</code></td><td>Derive analytically, then check with <code>D</code> or numerical differences</td></tr>
+      <tr><td>Import, clean and fit data</td><td><a href="https://pandas.pydata.org/docs/user_guide/index.html">pandas</a> and SciPy · <code>read_csv</code>, <code>least_squares</code></td><td>Base R · <code>read.csv</code>, <code>lm</code>, <code>nls</code></td></tr>
+      <tr><td>Figures</td><td><a href="#matplotlib">Matplotlib and pyplot</a></td><td><a href="https://ggplot2.tidyverse.org/reference/">ggplot2</a> · <code>geom_line</code>, <code>geom_errorbar</code>, <code>ggsave</code></td></tr>
+      <tr><td>Reports and notebooks</td><td><a href="https://docs.jupyter.org/en/latest/">Jupyter</a> or <a href="https://quarto.org/docs/guide/">Quarto</a></td><td><a href="https://quarto.org/docs/computations/r.html">Quarto with R</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>For an ODE, write its first-order system and initial conditions, solve at two tolerances, and compare with a closed form or conserved quantity. For a fit, inspect residuals and state which uncertainties are represented.</p>
+</section>
+<section class="reference-section" id="reproducibility">
+  <h2>Reproducibility checklist</h2>
+  <ol>
+    <li>Record units, initial and boundary conditions, parameter values, and the equations you solved.</li>
+    <li>Save a project environment. Use <a href="https://docs.python.org/3/library/venv.html">Python venv</a> with pinned dependencies or an <a href="https://rstudio.github.io/renv/">R renv</a> lockfile. Record the language version.</li>
+    <li>Keep the raw data and a data provenance note. Record random seeds, solver tolerances, and the command that rebuilds your figures.</li>
+    <li>Check the result against an analytic limit, conservation law, or published benchmark. Vary mesh spacing or solver tolerance and report how much the answer moves.</li>
+    <li>Version the source with <a href="https://git-scm.com/docs">Git</a>. Before submitting, run the notebook from a clean kernel or run the script from a fresh session.</li>
+  </ol>
+</section>
+</main>
+<footer><div class="wrap footer-content"><a class="brand" href="./"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><a href="course-of-study.html">Course of Study</a></div></footer>
+</body>
+</html>
