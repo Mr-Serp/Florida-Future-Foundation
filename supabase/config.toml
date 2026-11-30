@@ -13,3 +13,6 @@ minimum_password_length = 12
 [auth.email]
 enable_signup = true
 enable_confirmations = true
+
+[functions.username-sign-in]
+verify_jwt = false

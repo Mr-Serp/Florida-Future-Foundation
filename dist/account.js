@@ -4,6 +4,7 @@ const recoveryPanel = document.querySelector('#recovery-panel');
 const sessionPanel = document.querySelector('#session-panel');
 const accessForm = document.querySelector('#access-form');
 const recoveryForm = document.querySelector('#recovery-form');
+const username = document.querySelector('#account-username');
 const email = document.querySelector('#account-email');
 const password = document.querySelector('#account-password');
 const newPassword = document.querySelector('#new-password');
@@ -33,6 +34,12 @@ function selectMode(next, message = '') {
   const [title, action] = actions[next];
   document.querySelector('#access-title').textContent = title;
   submit.textContent = action;
+  username.disabled = next === 'request';
+  username.required = !username.disabled;
+  document.querySelector('#username-field').hidden = username.disabled;
+  email.disabled = next === 'signin';
+  email.required = !email.disabled;
+  document.querySelector('#email-field').hidden = email.disabled;
   passwordField.hidden = next === 'request';
   password.disabled = next === 'request';
   password.required = next !== 'request';
@@ -71,9 +78,10 @@ async function initializeAccount() {
   const params = new URLSearchParams(location.search);
   const code = params.get('code');
   const callbackFailed = params.has('error') || params.has('error_code') || params.has('error_description');
-  let auth;
+  let client, auth;
   try {
-    ({auth} = await window.phynxtClientPromise);
+    client = await window.phynxtClientPromise;
+    ({auth} = client);
   } catch {
     history.replaceState(null, '', callbackUrl);
     status.textContent = 'Student accounts are not available yet.';
@@ -83,7 +91,7 @@ async function initializeAccount() {
   for (const button of modes) {
     button.addEventListener('click', () => {
       selectMode(button.dataset.mode);
-      email.focus();
+      (username.disabled ? email : username).focus();
     });
   }
 
@@ -94,7 +102,8 @@ async function initializeAccount() {
   accessForm.addEventListener('submit', event => {
     event.preventDefault();
     if (busy) return;
-    const address = email.value.trim();
+    const address = email.value.trim().toLowerCase();
+    const name = username.value.trim().toLowerCase();
     const secret = password.value;
     password.value = '';
     void perform(submit, async () => {
@@ -106,26 +115,35 @@ async function initializeAccount() {
         const {data, error} = await auth.signUp({
           email: address,
           password: secret,
-          options: {emailRedirectTo: callbackUrl},
+          options: {emailRedirectTo: callbackUrl, data: {username: name}},
         });
         if (error) {
           status.textContent = error.code === 'weak_password'
             ? 'Use a stronger password and try again.'
-            : 'Could not create an account. Try again later or use password reset.';
+            : 'Could not create an account. Choose another username or use password reset for an existing account.';
         } else if (data.session && data.user) {
           showUser(data.user);
         } else {
-          selectMode('signin', 'Check your email for a confirmation link. Open it in this browser.');
+          selectMode('signin', 'If this address is available, look for a confirmation link. Open it in this browser.');
         }
       } else {
-        const {data, error} = await auth.signInWithPassword({email: address, password: secret});
-        if (error || !data.user) {
-          status.textContent = error?.code === 'email_not_confirmed'
-            ? 'Confirm your email before signing in.'
-            : 'Could not sign in. Check your email and password or try again later.';
-        } else {
-          showUser(data.user);
+        const endpoint = new URL('/functions/v1/username-sign-in', client.supabaseUrl);
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({username: name, password: secret}),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          status.textContent = result.error || 'Could not sign in.';
+          return;
         }
+        const {data, error} = await auth.setSession({
+          access_token: result.access_token,
+          refresh_token: result.refresh_token,
+        });
+        if (error || !data.user) throw error ?? new Error('Session unavailable.');
+        showUser(data.user);
       }
     }, 'Could not complete the request. Try again later.');
   });

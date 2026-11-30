@@ -25,8 +25,14 @@
   <section id="access-panel" class="box account-card" hidden>
     <h2 id="access-title">Sign in</h2>
     <form id="access-form" method="post">
-      <label for="account-email">Email</label>
-      <input id="account-email" type="email" name="email" autocomplete="email" maxlength="254" required>
+      <div id="username-field">
+        <label for="account-username">Username</label>
+        <input id="account-username" name="username" autocomplete="username" autocapitalize="none" pattern="[a-zA-Z0-9_]{3,30}" title="3–30 letters, numbers, or underscores" maxlength="30" required>
+      </div>
+      <div id="email-field" hidden>
+        <label for="account-email">Email</label>
+        <input id="account-email" type="email" name="email" autocomplete="email" maxlength="254" disabled>
+      </div>
       <div id="password-field">
         <label for="account-password">Password</label>
         <input id="account-password" type="password" name="password" autocomplete="current-password" required>

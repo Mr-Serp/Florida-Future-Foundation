@@ -10,6 +10,14 @@ The frontend is configured for the Supabase project `ssjgrnlnmmduynjyuqvn`. The 
 4. Create and verify a student account through the account page. PKCE confirmation/recovery links must open in the browser where requested.
 5. Mark a weekly assignment complete and write a draft. Wait for the account save status, then sign in in another browser and confirm both appear. Sign in with a different account and confirm the first student's work is absent.
 
+## Username sign-in
+
+F3 signs users in with a username and password. Usernames are case-insensitive and contain 3–30 letters, digits, or underscores. Signup still requires a unique email address for confirmation and password recovery. Supabase Auth enforces email uniqueness. The username lookup stays private to the sign-in Edge Function.
+
+On a new Supabase project, apply the username migration and deploy the `username-sign-in` function. Its gateway JWT check is disabled so it can accept sign-in requests before a session exists. The function authenticates each request through Supabase Auth. Set its allowed origin to your frontend's origin if you publish elsewhere.
+
+For existing accounts, a project owner maps each agreed username to the corresponding Auth UUID in `f3_private.account_usernames`. The owner can reserve `admin` for one designated email in `f3_private.reserved_usernames`. Reserve it before registration, then grant the admin role only after the owner confirms the new account's email and username. New signups always start as students.
+
 ## Saving behavior
 
 `dist/student-store.js` shares one Supabase client with the account page. All pages initialize the store before enabling existing progress controls. Course completion, weekly completion, diagnostic solutions, and test-out drafts use this store. The client reads only the authenticated user's rows; database policies enforce ownership independently of browser code.
