@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Workspace · Florida Future Foundation</title>
+<link rel="icon" href="assets/f3-shield.png">
+<link rel="stylesheet" href="curriculum.css">
+<link rel="stylesheet" href="account.css">
+<style>
+  .workspace { max-width: 58rem; }
+  .workspace .box { margin-block: 1rem; }
+  .workspace label { display: grid; gap: .25rem; margin-block: .65rem; }
+  .workspace textarea, .workspace select, .workspace input:not([type=file]) { width: 100%; font: inherit; padding: .35rem; }
+  .workspace .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .workspace .material-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+</style>
+<script src="vendor/supabase-2.119.2.js" defer></script>
+<script src="student-store.js" defer></script>
+<script src="course-workspace.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./"><img class="brand-shield" src="assets/f3-shield.png" width="64" height="64" alt=""><span class="brand-text"><strong aria-hidden="true">F3</strong><span>Florida Future Foundation</span></span></a><nav aria-label="Main navigation"><a href="courses.html">Courses</a><a href="account.html">Account</a></nav></div></header>
+<main class="wrap account-page workspace">
+  <h1>Course workspace</h1>
+  <p id="workspace-status" role="status">Checking account access…</p>
+  <p><a class="quiet" id="workspace-sign-in" href="account.html" hidden>Sign in</a></p>
+  <p id="workspace-role" hidden></p>
+  <section id="workspace-courses" hidden>
+    <label>Course <select id="workspace-course"></select></label>
+    <section id="workspace-materials" aria-label="Course assignments and documents"></section>
+    <section id="workspace-submissions" aria-label="Course submissions"></section>
+  </section>
+  <section id="workspace-management" aria-label="Workspace management"></section>
+</main>
+</body>
+</html>

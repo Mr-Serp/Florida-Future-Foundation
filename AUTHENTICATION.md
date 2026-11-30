@@ -29,3 +29,17 @@ Progress on the old ChatGPT Sites origin cannot be read by the GitHub Pages orig
 Run `node --test tests/student-store.test.mjs` and `node scripts/build-pages.mjs`. Tests simulate separate browsers, account isolation, explicit import, failed sync/reload retry, storage exhaustion, and late responses after sign-out. Real email delivery, live student sync, and database ownership enforcement must also be verified against the configured project after applying the migration.
 
 GitHub Pages publishes course files publicly. Student authentication protects database records, not static course files.
+
+## Course workspace roles
+
+Open **Account → Course workspace** after signing in. New accounts default to Student. Course access is granted per account UUID and course. A Supabase project owner can copy the UUID from Authentication → Users and provision staff roles from SQL Editor:
+
+```sql
+insert into public.f3_account_roles (user_id, role)
+values ('REPLACE-WITH-AUTH-USER-UUID', 'faculty')
+on conflict (user_id) do update set role = excluded.role;
+```
+
+Use `admin` for the initial administrator. The Admin workspace grants and revokes course access, reviews the departmental queue, publishes or removes assignments and documents, and edits the homepage title and introduction. Faculty can view materials and student submissions in assigned courses and submit assignments and PDF documents for review. Students see published materials in enrolled courses and can submit text, a PDF, or both against published assignments. PDFs are limited to 4 MiB and stored with their course or submission record. Removing an assignment also permanently removes its submissions.
+
+The workspace library is access-controlled. The existing public GitHub Pages course catalog, legacy worksheets, and static content remain publicly hosted. Homepage copy saved by admins is loaded from Supabase. Editing other static pages uses the normal GitHub publishing workflow.

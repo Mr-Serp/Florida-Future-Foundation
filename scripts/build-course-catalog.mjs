@@ -345,6 +345,9 @@ if (new Set(directory.map(course => course.number)).size !== directory.length
   throw new Error('Missing, invalid or shared course numbers.');
 }
 directory.sort((a, b) => a.number - b.number);
+writeFileSync(new URL('course-workspace-catalog.json', dist), JSON.stringify(
+  directory.map(({number, title}) => [String(number), title]),
+) + '\n');
 const subjectKeys = Object.keys(subjects);
 function subjectLevels(subjectCourses) {
   return [['1', 'Undergraduate'], ['5', 'Graduate']].map(([digit, label]) => {
@@ -376,7 +379,7 @@ writeFileSync(new URL('courses.html', dist), page('Courses', 'Browse Florida Fut
   `<section class="wrap page-heading">
   <h1>Courses</h1>
   <p class="lede">Browse by subject, then by undergraduate or graduate level. Your completion is saved in this browser.</p>
-  <p><a class="action" href="/physics.html">View the Physics program</a></p>
+  <div class="link-row"><a class="action" href="/physics.html">View the Physics program</a><a href="/course-workspace.html">Open course workspace</a></div>
   <details class="catalog-numbering"><summary>How course numbers work</summary>
     <div class="assignment-body"><p>In <strong>9101</strong>, <strong>9</strong> means Physics, <strong>1</strong> means undergraduate, and <strong>01</strong> is the sequence number. <strong>9501</strong> is the first graduate Physics course. Graduate courses use <strong>5</strong> in the level digit.</p></div>
   </details>

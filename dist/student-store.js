@@ -14,7 +14,7 @@
   message.setAttribute('role', 'status');
   const account = document.createElement('a');
   account.href = new URL('account.html', base).href;
-  account.textContent = 'Student account';
+  account.textContent = 'Account';
   const retry = document.createElement('button');
   retry.type = 'button'; retry.textContent = 'Sync now';
   const importButton = document.createElement('button');
