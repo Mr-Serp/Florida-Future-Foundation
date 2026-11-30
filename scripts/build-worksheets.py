@@ -234,9 +234,9 @@ PREAMBLE = r"""
 \usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,xcolor}
-\definecolor{foundationBlue}{HTML}{174BBF}
-\definecolor{foundationInk}{HTML}{101D35}
-\definecolor{foundationMuted}{HTML}{465570}
+\definecolor{foundationRed}{HTML}{A70000}
+\definecolor{foundationInk}{HTML}{272727}
+\definecolor{foundationMuted}{HTML}{56504D}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.64em}
 \setlength{\emergencystretch}{3em}
@@ -279,13 +279,13 @@ def worksheet(track, course, index, week=None, assessment=None):
         prompts = [(f"{number}. {label}", prompt)
                    for number, (label, prompt) in enumerate(problem_set["problems"], 1)]
     sections = "\n".join(
-        r"{\sffamily\bfseries\color{foundationBlue} " + label + r"}\par " + typeset(prompt) + r"\par\medskip"
+        r"{\sffamily\bfseries\color{foundationRed} " + label + r"}\par " + typeset(prompt) + r"\par\medskip"
         for label, prompt in prompts
     )
     return rf"""
-{{\sffamily\bfseries\color{{foundationBlue}} PhyNXT UNIVERSITY}}\hfill
+{{\sffamily\bfseries\color{{foundationRed}} FLORIDA FUTURE FOUNDATION}}\hfill
 {{\small\sffamily\color{{foundationMuted}} {subject}}}\par
-{{\color{{foundationBlue}}\rule{{\textwidth}}{{0.8pt}}}}\par
+{{\color{{foundationRed}}\rule{{\textwidth}}{{0.8pt}}}}\par
 \vspace{{0.13in}}
 {{\small\sffamily\color{{foundationMuted}} {reference}}}\par
 {{\LARGE\sffamily\bfseries\color{{foundationInk}} {title.translate(TEXT)}\par}}
@@ -295,7 +295,7 @@ def worksheet(track, course, index, week=None, assessment=None):
 \vspace{{0.15in}}
 {sections}
 \vfill
-{{\color{{foundationBlue}}\rule{{\textwidth}}{{0.4pt}}}}\par
+{{\color{{foundationRed}}\rule{{\textwidth}}{{0.4pt}}}}\par
 {{\small\sffamily\color{{foundationMuted}} {reference}\hfill {name}}}
 \clearpage
 """
@@ -331,7 +331,7 @@ def compile_course(job):
                 label = "Diagnostic" if page == 0 else f"Week {page} problem set"
                 if page > len(course["weeks"]):
                     label = basename.removesuffix(".pdf").capitalize() + " examination"
-                pdf.set_metadata({"title": f"{course['title']} - {label}", "author": "PhyNXT University"})
+                pdf.set_metadata({"title": f"{course['title']} - {label}", "author": "Florida Future Foundation"})
                 pdf.save(dest / basename, deflate=True)
     return len(sheets)
 
@@ -367,8 +367,9 @@ def main():
         ]
         with ThreadPoolExecutor(max_workers=4) as pool:
             count = sum(pool.map(compile_course, jobs))
-    build_web_previews(data)
-    print(f"Built {count} one-page worksheets and their web previews.")
+    if "--pdf-only" not in sys.argv[1:]:
+        build_web_previews(data)
+    print(f"Built {count} one-page worksheets.")
 
 
 if __name__ == "__main__":

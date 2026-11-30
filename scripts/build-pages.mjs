@@ -1,6 +1,6 @@
 import {cpSync, readdirSync, readFileSync, writeFileSync, existsSync, statSync, mkdirSync} from 'node:fs';
 import path from 'node:path';
-const base = '/PhyNXT-University';
+const base = '/Florida-Future-Foundation';
 const source = path.resolve('dist');
 const output = path.resolve('_site');
 mkdirSync(output, {recursive:true});

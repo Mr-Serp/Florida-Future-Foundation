@@ -5,7 +5,7 @@ The frontend is configured for the Supabase project `ssjgrnlnmmduynjyuqvn`. The 
 ## Finish Supabase setup
 
 1. In the project's SQL Editor, run `supabase/migrations/202611290001_student_state.sql` once. It creates the private per-student state table, grants authenticated read/write access, and applies row-level security for each user's own records. Anonymous access is revoked.
-2. Under Authentication → URL Configuration, set Site URL to `https://mr-serp.github.io/PhyNXT-University/` and add the exact redirect URL `https://mr-serp.github.io/PhyNXT-University/account.html`.
+2. Under Authentication → URL Configuration, set Site URL to `https://mr-serp.github.io/Florida-Future-Foundation/` and add the exact redirect URL `https://mr-serp.github.io/Florida-Future-Foundation/account.html`.
 3. Enable email confirmation and a minimum password length of 12. Configure custom SMTP for student enrollment beyond your Supabase team, then verify email delivery.
 4. Create and verify a student account through the account page. PKCE confirmation/recovery links must open in the browser where requested.
 5. Mark a weekly assignment complete and write a draft. Wait for the account save status, then sign in in another browser and confirm both appear. Sign in with a different account and confirm the first student's work is absent.

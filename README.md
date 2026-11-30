@@ -1,8 +1,8 @@
-# PhyNXT University
+# Florida Future Foundation (F3)
 
 An online STEM focused university where you can work at your own pace and access everything from day 1.
 
-Website: https://mr-serp.github.io/PhyNXT-University/
+Website: https://mr-serp.github.io/Florida-Future-Foundation/
 
 ## Publishing
 
@@ -16,7 +16,7 @@ To build and check locally (Node.js 24):
 node scripts/build-pages.mjs
 ```
 
-The output is in `_site/` and is ignored by Git. The build preserves the original root-relative curriculum source and adapts generated pages, JavaScript data, and asset paths for `/PhyNXT-University/`.
+The output is in `_site/` and is ignored by Git. The build preserves the original root-relative curriculum source and adapts generated pages, JavaScript data, and asset paths for `/Florida-Future-Foundation/`.
 
 ## Student accounts
 

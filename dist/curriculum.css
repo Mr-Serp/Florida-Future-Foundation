@@ -43,11 +43,25 @@ header, footer { border-block-end: 1px solid var(--line); background: var(--whit
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  gap: .55rem;
+  color: var(--ink);
+  text-decoration: none;
 }
-.brand-logo {
-  display: block;
-  width: clamp(8.75rem, 22vw, 11.5rem);
-  height: auto;
+.brand-shield {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.brand-text {
+  display: grid;
+  font: 700 .85rem/1.15 Georgia, "Times New Roman", serif;
+}
+.brand-text strong {
+  color: var(--arestia-red);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.brand:hover .brand-text span, .foundation-wordmark:hover .brand-text span {
+  text-decoration: underline;
 }
 nav { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
 nav a { font-weight: 650; }
@@ -217,6 +231,7 @@ footer { border-block-start: 1px solid var(--line); border-block-end: 0; padding
 .worksheet-link { margin-block: .15rem .75rem; }
 @media (max-width: 420px) {
   .top { flex-wrap: wrap; padding-block: .55rem; }
+  .footer-content { flex-wrap: wrap; }
 }
 
 .track-grid {
@@ -309,7 +324,3 @@ footer { border-block-start: 1px solid var(--line); border-block-end: 0; padding
 @media (min-width: 761px) {
   .school-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.student-sync { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; padding-block:.85rem; font-size:1rem; }
-.student-sync span { flex:1 1 22rem; }
-.student-sync button { font:inherit; padding:.45rem .7rem; cursor:pointer; }
-.student-sync [hidden] { display:none; }

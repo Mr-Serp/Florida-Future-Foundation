@@ -106,6 +106,27 @@ const courseList = document.querySelector('#courses');
 const expand = document.querySelector('#expand');
 const resume = document.querySelector('#continue');
 
+// Add each published recording's URL here alongside its lecture notes.
+const lecturesByCourse = {
+  1101: [
+    {week: 1, title: 'Limits and secant slopes', notes: 'lectures/calculus-i-week-01.html'},
+  ],
+  9101: [
+    {week: 1, title: 'Units, dimensions, and vectors', notes: 'lectures/classical-physics-i-week-01.html'},
+  ],
+};
+
+function courseLectures(lectures) {
+  if (!lectures) return '';
+  return `<section class="box">
+    <h3>Lectures with Professor Arestia</h3>
+    <ul>${lectures.map(({week, title, notes, video}) => `<li>Week ${week} · ${title}
+      <div class="link-row"><a href="${notes}">Lecture notes</a>
+        ${video ? `<a href="${video}">Watch lecture</a>` : '<span class="note">Video pending</span>'}
+      </div></li>`).join('')}</ul>
+  </section>`;
+}
+
 const rows = courses.map(({title, topics, milestone, resources, diagnostic}, index) => {
   const term = index + 1;
   const code = moduleNumbers[track][index];
@@ -122,6 +143,7 @@ const rows = courses.map(({title, topics, milestone, resources, diagnostic}, ind
     <summary><span class="term">${code}</span><span class="course-title">${title}<span class="done" hidden>✓ Complete</span>
       <span class="summary-percentage">${courseProgress(courseId)}% complete</span></span><span class="toggle" aria-hidden="true"></span></summary>
     <div class="course">
+      ${courseLectures(lecturesByCourse[code])}
       <h3>Study plan</h3><ul>${topics.map(topic => `<li>${topic}</li>`).join('')}</ul>
       ${readingPlan?.dedication ? `<aside class="box"><h3>In memory of Alex Flournoy</h3><p>${flournoyDedication}</p><a href="${flournoyMines}">Colorado School of Mines memorial</a></aside>` : ''}
       ${readingPlan ? `<p>${readingPlan.intro}</p>` : ''}
@@ -212,7 +234,7 @@ const rows = courses.map(({title, topics, milestone, resources, diagnostic}, ind
       answer.reportValidity();
       return;
     }
-    review.value = `Please review my PhyNXT University Physics diagnostic for the ${isUndergraduate ? 'undergraduate' : 'graduate'} track, ${courseLabel} ${term}, ${title}. Check each answer, identify the first incorrect step in any derivation, explain how to correct it, and suggest one targeted follow-up exercise.
+    review.value = `Please review my Florida Future Foundation Physics diagnostic for the ${isUndergraduate ? 'undergraduate' : 'graduate'} track, ${courseLabel} ${term}, ${title}. Check each answer, identify the first incorrect step in any derivation, explain how to correct it, and suggest one targeted follow-up exercise.
 
 Diagnostic questions
 ${questions}

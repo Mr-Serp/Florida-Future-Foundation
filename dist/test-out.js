@@ -10,7 +10,7 @@ if (!currentExam) {
 }
 
 function initializeExam({title, placement, back, prompts}) {
-  document.title = title + ' Test-out Exam · PhyNXT University';
+  document.title = title + ' Test-out Exam · Florida Future Foundation';
   heading.textContent = title;
   const track = document.querySelector('#exam-placement');
   track.textContent = placement ? 'Comprehensive test-out exam · ' + placement : 'Comprehensive test-out exam';
@@ -67,7 +67,7 @@ function initializeExam({title, placement, back, prompts}) {
       return;
     }
     const labeledQuestions = prompts.map((question, index) => (index + 1) + '. ' + question).join('\n');
-    review.value = `Please review my PhyNXT University comprehensive test-out exam for ${title}${placement ? ' (' + placement + ')' : ''}. Score each question out of 20: 8 for the result or proposal, 8 for reasoning, and 4 for a relevant check, limitation, or interpretation. Explain any deductions, total the score out of 100, and state whether it meets the 80/100 benchmark. Suggest targeted work for any gaps.
+    review.value = `Please review my Florida Future Foundation comprehensive test-out exam for ${title}${placement ? ' (' + placement + ')' : ''}. Score each question out of 20: 8 for the result or proposal, 8 for reasoning, and 4 for a relevant check, limitation, or interpretation. Explain any deductions, total the score out of 100, and state whether it meets the 80/100 benchmark. Suggest targeted work for any gaps.
 
 Questions
 ${labeledQuestions}

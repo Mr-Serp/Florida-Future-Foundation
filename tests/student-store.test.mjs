@@ -22,7 +22,7 @@ function browser({id = 'alice', database = new Map(), disk = new Map()} = {}) {
   };
   const header = new Element();
   const document = {
-    currentScript: {src:'https://mr-serp.github.io/PhyNXT-University/student-store.js'},
+    currentScript: {src:'https://mr-serp.github.io/Florida-Future-Foundation/student-store.js'},
     createElement: () => new Element(), querySelector: () => header,
     querySelectorAll: () => [], body: {firstElementChild:header},
   };

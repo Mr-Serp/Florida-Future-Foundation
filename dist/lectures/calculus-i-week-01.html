@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits and secant slopes · Florida Future Foundation</title>
+<link rel="icon" type="image/png" href="../assets/f3-shield.png">
+<link rel="stylesheet" href="../curriculum.css">
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="../"><img class="brand-shield" src="../assets/f3-shield.png" width="64" height="64" alt=""><span class="brand-text"><strong aria-hidden="true">F3</strong><span>Florida Future Foundation</span></span></a><nav aria-label="Main navigation"><a href="../course-of-study.html">Course of Study</a><a href="../courses.html">Courses</a><a href="../references.html">Reference</a><a href="../account.html">Account</a></nav></div></header>
+<main class="wrap exam-main" id="main-content">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../undergraduate.html#term-1">1101 Calculus I</a></nav>
+  <p class="stats">1101 Calculus I · Week 1</p>
+  <h1>Limits and secant slopes</h1>
+  <p>Professor Arestia · Adjunct instructor</p>
+  <section class="box">
+    <h2>Learning goals</h2>
+    <ul>
+      <li>Distinguish the value of a function at a point from its limit as the input approaches that point.</li>
+      <li>Compare left- and right-hand limits using a table and algebra.</li>
+      <li>Use a secant slope to explain why a tangent slope is a limit.</li>
+    </ul>
+  </section>
+  <section class="box">
+    <h2>Worked example · A missing point</h2>
+    <p>Let <var>g</var>(<var>x</var>) = (<var>x</var>² − 9)/(<var>x</var> − 3). For <var>x</var> ≠ 3, factor the numerator and cancel <var>x</var> − 3 to get <var>x</var> + 3. Approaching 3 from either side sends <var>g</var>(<var>x</var>) to 6. The original formula leaves <var>g</var>(3) undefined. Defining it to be 6 fills the hole and gives a continuous extension there.</p>
+    <p><strong>Check.</strong> Evaluate the original expression at 2.99 and 3.01. Explain why the algebra establishes the limit and the two samples only illustrate it.</p>
+  </section>
+  <section class="box">
+    <h2>Worked example · Zooming in on a slope</h2>
+    <p>For <var>f</var>(<var>x</var>) = <var>x</var>² + 1, the secant slope between <var>x</var> = 2 and <var>x</var> = 2 + <var>h</var> is</p>
+    <math display="block">
+      <mfrac><mrow><mi>f</mi><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mi>h</mi></mfrac>
+      <mo>=</mo><mfrac><mrow><mn>4</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac>
+      <mo>=</mo><mn>4</mn><mo>+</mo><mi>h</mi><mo>,</mo><mspace width="1em"/><mi>h</mi><mo>≠</mo><mn>0</mn><mo>.</mo>
+    </math>
+    <p>As <var>h</var> approaches zero, the secant slopes approach 4. That limit measures the instantaneous rate of change of <var>f</var> at 2. Try <var>h</var> = ±0.1 and ±0.01 in Python or R. Report which estimates lie above and below 4.</p>
+    <p><strong>Try it.</strong> Repeat the argument for <var>f</var>(<var>x</var>) = <var>x</var>² + 1 at <var>x</var> = −1. Predict the sign of the slope before computing.</p>
+  </section>
+  <details class="box catalog-numbering">
+    <summary>Recording outline · 12–15 minutes</summary>
+    <ol>
+      <li><strong>0:00–2:00.</strong> Sketch a graph with a hole. Ask what the function approaches and what value it actually has at the hole.</li>
+      <li><strong>2:00–6:00.</strong> Factor the rational expression on the board. Keep the restriction <var>x</var> ≠ 3 visible and check values on both sides.</li>
+      <li><strong>6:00–11:00.</strong> Draw two points on a parabola and slide one toward the other. Write the entire difference above the fraction bar, simplify, and take the limit.</li>
+      <li><strong>11:00–15:00.</strong> Show a short table of secant slopes for positive and negative <var>h</var>. Pause on the practice question before sending learners to the problem set.</li>
+    </ol>
+  </details>
+  <p><a class="action" href="../worksheets/undergraduate/01/week-01.pdf">Open Week 1 problem set</a></p>
+</main>
+<footer><div class="wrap footer-content"><a class="brand" href="../"><img class="brand-shield" src="../assets/f3-shield.png" width="64" height="64" alt=""><span class="brand-text"><strong aria-hidden="true">F3</strong><span>Florida Future Foundation</span></span></a><a href="../undergraduate.html#term-1">Return to 1101 Calculus I</a></div></footer>
+</body>
+</html>

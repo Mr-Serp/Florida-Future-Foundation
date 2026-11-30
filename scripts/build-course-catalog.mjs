@@ -118,19 +118,19 @@ function page(title, description, content, isCatalog = false, script = '') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${escape(description)}">
-<title>${escape(title)} · PhyNXT University</title>
-<link rel="icon" type="image/png" href="/assets/phynxt-icon.png">
+<title>${escape(title)} · Florida Future Foundation</title>
+<link rel="icon" type="image/png" href="/assets/f3-shield.png">
 <link rel="stylesheet" href="/curriculum.css">
 <script src="/vendor/supabase-2.119.2.js" defer></script>
 <script src="/student-store.js" defer></script>
 ${script}
 </head>
 <body>
-<header><div class="wrap top"><a class="brand" href="/"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><nav aria-label="Main navigation"><a href="/course-of-study.html"${isCatalog ? ' aria-current="page"' : ''}>Course of Study</a><a href="/courses.html"${title === 'Courses' ? ' aria-current="page"' : ''}>Courses</a><a href="/references.html">Reference</a><a href="${accountUrl}">Account</a></nav></div></header>
+<header><div class="wrap top"><a class="brand" href="/"><img class="brand-shield" src="/assets/f3-shield.png" width="64" height="64" alt=""><span class="brand-text"><strong aria-hidden="true">F3</strong><span>Florida Future Foundation</span></span></a><nav aria-label="Main navigation"><a href="/course-of-study.html"${isCatalog ? ' aria-current="page"' : ''}>Course of Study</a><a href="/courses.html"${title === 'Courses' ? ' aria-current="page"' : ''}>Courses</a><a href="/references.html">Reference</a><a href="${accountUrl}">Account</a></nav></div></header>
 <main id="main-content">
 ${content}
 </main>
-<footer><div class="wrap footer-content"><a class="brand" href="/"><img class="brand-logo" src="/assets/phynxt-logo.webp" width="720" height="225" alt="PhyNXT University"></a><a href="/course-of-study.html">Course of Study</a></div></footer>
+<footer><div class="wrap footer-content"><a class="brand" href="/"><img class="brand-shield" src="/assets/f3-shield.png" width="64" height="64" alt=""><span class="brand-text"><strong aria-hidden="true">F3</strong><span>Florida Future Foundation</span></span></a><a href="/course-of-study.html">Course of Study</a></div></footer>
 </body>
 </html>
 `;
@@ -215,7 +215,7 @@ const pathCards = tracks.map(track => `
   </article>`).join('');
 
 writeFileSync(new URL('course-of-study.html', dist), page('Course of Study',
-  'Explore the academic schools and graduate study paths at PhyNXT University.',
+  'Explore the academic schools and graduate study paths at Florida Future Foundation.',
   `<section class="wrap page-heading">
   <h1>Course of Study</h1>
   <p><a class="action" href="/courses.html">Browse all courses</a></p>
@@ -372,7 +372,7 @@ ${prefix === '2' ? '<p class="note">Related undergraduate course: <a href="/cour
 </section>`;
 }).join('');
 
-writeFileSync(new URL('courses.html', dist), page('Courses', 'Browse PhyNXT University courses by subject and level.',
+writeFileSync(new URL('courses.html', dist), page('Courses', 'Browse Florida Future Foundation courses by subject and level.',
   `<section class="wrap page-heading">
   <h1>Courses</h1>
   <p class="lede">Browse by subject, then by undergraduate or graduate level. Your completion is saved in this browser.</p>
@@ -403,9 +403,22 @@ const schoolOverviews = {
   </section>`,
 };
 
+const facultyCourses = {
+  mathematics: {
+    code: '1101', title: 'Calculus I', course: '/undergraduate.html#term-1',
+    notes: '/lectures/calculus-i-week-01.html',
+  },
+  physics: {
+    code: '9101', title: 'Classical Physics I · Mechanics', course: '/undergraduate.html#term-2',
+    notes: '/lectures/classical-physics-i-week-01.html',
+  },
+};
+
 mkdirSync(new URL('schools/', dist), {recursive: true});
 for (const school of schools) {
   const subjectCourses = directory.filter(course => String(course.number).startsWith(school.prefix));
+  const facultyUrl = '/schools/' + school.id + '-faculty.html';
+  const facultyCourse = facultyCourses[school.id];
   const links = school.id === 'physics'
     ? '<div class="link-row"><a class="action" href="/physics.html">Physics program</a><a href="/graduate-optics.html">Graduate Optics &amp; Precision Metrology</a></div>'
     : school.id === 'chemistry'
@@ -417,6 +430,7 @@ for (const school of schools) {
   <h1>${escape(schoolTitle(school))}</h1>
   <p class="lede">${escape(school.description)}</p>
 ${links}
+  <p><a class="quiet" href="${facultyUrl}">View faculty</a></p>
 </section>
 <div class="wrap catalog">
   <aside class="box">
@@ -429,6 +443,24 @@ ${links}
     ${subjectLevels(subjectCourses)}
   </section>
 </div>`, false, '<script src="/course-progress.js" defer></script>'));
+
+  writeFileSync(new URL(facultyUrl.slice(1), dist), page(schoolTitle(school) + ' Faculty',
+    'Faculty directory for the ' + schoolTitle(school) + '.', `
+<div class="wrap breadcrumbs"><nav aria-label="Breadcrumb"><a href="/course-of-study.html#schools">Schools</a><a href="${schoolUrl(school)}">${escape(schoolTitle(school))}</a></nav></div>
+<section class="wrap page-heading course-heading">
+  <h1>Faculty</h1>
+  <p class="lede">${escape(schoolTitle(school))}</p>
+</section>
+<div class="wrap catalog">${facultyCourse ? `
+  <article class="catalog-card shell-card">
+    <h2>Anthony Arestia</h2>
+    <p>Adjunct Instructor · ${escape(school.field)}</p>
+    <h3>Teaching</h3>
+    <p><a href="${facultyCourse.course}">${facultyCourse.code} · ${escape(facultyCourse.title)}</a></p>
+    <a href="${facultyCourse.notes}">Week 1 lecture notes</a>
+  </article>` : `
+  <p>No faculty profiles have been published for this school yet.</p>`}
+</div>`));
 }
 
 function particleSyllabus() {
@@ -440,13 +472,13 @@ function particleSyllabus() {
   </aside>
   <section class="box">
     <h2>Course materials</h2>
-    <p>Follow the Spring 2022 PHGN 423 sequence from symmetry and relativistic fields to gauge interactions, then use diagrams to calculate decays and scattering. The PhyNXT problem sets pair an independent derivation with a Python or R check.</p>
+    <p>Follow the Spring 2022 PHGN 423 sequence from symmetry and relativistic fields to gauge interactions, then use diagrams to calculate decays and scattering. The F3 problem sets pair an independent derivation with a Python or R check.</p>
     <p>Recommended preparation: undergraduate quantum mechanics, special relativity, and linear algebra.</p>
     <ul>
       <li><a href="${particleArchive}">Flournoy’s PHGN 423 syllabus, pre-lecture readings, notes, and videos</a></li>
       <li><a href="https://www.youtube.com/watch?v=onLIBOKxdwQ">Flournoy’s opening lecture</a></li>
       <li>Rainer F. Hauser’s companion notes based on the 2018 lectures: <a href="https://www.rainerhauser.ch/public/scripts/StandardModel1.pdf">Part 1</a> and <a href="https://www.rainerhauser.ch/public/scripts/StandardModel2.pdf">Part 2</a></li>
-      <li><a href="/worksheets/particle/01/diagnostic.pdf">Open the PhyNXT diagnostic PDF</a></li>
+      <li><a href="/worksheets/particle/01/diagnostic.pdf">Open the F3 diagnostic PDF</a></li>
     </ul>
   </section>
   <section>

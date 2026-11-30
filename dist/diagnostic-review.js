@@ -35,7 +35,7 @@ diagnosticForm.addEventListener('submit', event => {
   const questions = JSON.parse(diagnosticForm.dataset.prompts)
     .map((prompt, index) => (index + 1) + '. ' + prompt).join('\n');
   diagnosticMessage.value = [
-    'Please review my PhyNXT University diagnostic for ' + diagnosticForm.dataset.title + '.',
+    'Please review my Florida Future Foundation diagnostic for ' + diagnosticForm.dataset.title + '.',
     'Check each answer, explain how to correct the first error in each solution, and suggest a targeted follow-up exercise.',
     '\nDiagnostic questions\n' + questions,
     '\nMy solutions\n' + solutions,

@@ -24,8 +24,12 @@
   gap: 1rem 2rem;
   padding-block: .65rem;
 }
-.university-header .brand-logo {
-  width: clamp(10rem, 20vw, 14rem);
+.university-header .brand-shield {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+.university-header .brand-text {
+  font-size: .95rem;
 }
 .university-top nav { column-gap: clamp(1rem, 4vw, 2.75rem); }
 .university-top nav a, .university-footer nav a {
@@ -44,7 +48,7 @@
   background-color: var(--ink);
   background-image:
     linear-gradient(90deg, rgb(39 32 30 / 96%) 0%, rgb(39 32 30 / 82%) 35%, rgb(39 32 30 / 32%) 66%, rgb(39 32 30 / 5%) 100%),
-    url("assets/phynxt-campus.webp");
+    url("assets/f3-campus.webp");
   background-position: center;
   background-size: cover;
 }
@@ -143,7 +147,7 @@
   .university-top { min-height: 76px; gap: .6rem; }
   .campus-hero {
     min-height: 33rem;
-    background-image: linear-gradient(90deg, rgb(39 32 30 / 94%), rgb(39 32 30 / 62%)), url("assets/phynxt-campus.webp");
+    background-image: linear-gradient(90deg, rgb(39 32 30 / 94%), rgb(39 32 30 / 62%)), url("assets/f3-campus.webp");
     background-position: 64% center;
   }
   .study-intro, .research-feature-grid { grid-template-columns: 1fr; }

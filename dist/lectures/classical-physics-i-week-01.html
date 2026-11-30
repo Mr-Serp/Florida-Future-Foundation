@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units, dimensions, and vectors · Florida Future Foundation</title>
+<link rel="icon" type="image/png" href="../assets/f3-shield.png">
+<link rel="stylesheet" href="../curriculum.css">
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="../"><img class="brand-shield" src="../assets/f3-shield.png" width="64" height="64" alt=""><span class="brand-text"><strong aria-hidden="true">F3</strong><span>Florida Future Foundation</span></span></a><nav aria-label="Main navigation"><a href="../course-of-study.html">Course of Study</a><a href="../courses.html">Courses</a><a href="../references.html">Reference</a><a href="../account.html">Account</a></nav></div></header>
+<main class="wrap exam-main" id="main-content">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../undergraduate.html#term-2">9101 Classical Physics I</a></nav>
+  <p class="stats">9101 Classical Physics I · Week 1</p>
+  <h1>Units, dimensions, and vectors</h1>
+  <p>Professor Arestia · Adjunct instructor</p>
+  <section class="box">
+    <h2>Learning goals</h2>
+    <ul>
+      <li>Use dimensions to check whether terms in a mechanics equation can be added.</li>
+      <li>Resolve a vector into signed components and recover its magnitude and direction.</li>
+      <li>Convert an entire trajectory between meter and centimeter coordinates while keeping time in seconds.</li>
+    </ul>
+  </section>
+  <section class="box">
+    <h2>Worked example · Check the model before calculating</h2>
+    <p>Consider <var>x</var>₀ + <var>v</var>₀<var>t</var> + ½<var>a</var><var>t</var>². The first term is a length. Speed times time gives length, and acceleration times time squared gives length. All three terms can be added. The dimension check would catch a missing power of time. It cannot detect a missing dimensionless coefficient such as ½.</p>
+    <p><strong>Check.</strong> Derive the dimensions of acceleration and of momentum, using acceleration as change in velocity per unit time and momentum as mass times velocity.</p>
+  </section>
+  <section class="box">
+    <h2>Worked example · Read a velocity vector</h2>
+    <p>Choose east as positive <var>x</var> and north as positive <var>y</var>. An object moving with components (6, 8) m/s has speed 10 m/s by the Pythagorean theorem. Its heading measured counterclockwise from east is about 53.1°. Use <code>atan2(y, x)</code> in Python or R so the quadrant still works when a component is negative.</p>
+    <p><strong>Model it.</strong> Starting at the origin, evaluate <var>x</var>(<var>t</var>) = 6<var>t</var> and <var>y</var>(<var>t</var>) = 8<var>t</var> at half-second intervals from 0 to 2 s. Convert both coordinates to centimeters. Plot both paths with equal axis scales, then divide the centimeter coordinates by 100 and verify point-by-point agreement in meters.</p>
+    <p><strong>Try it.</strong> Replace the eastward component with −6 m/s. Determine what changes in the speed, heading, and shape of the trajectory.</p>
+  </section>
+  <details class="box catalog-numbering">
+    <summary>Recording outline · 12–15 minutes</summary>
+    <ol>
+      <li><strong>0:00–2:00.</strong> Ask whether two quantities with the same numerical value necessarily describe the same motion.</li>
+      <li><strong>2:00–6:00.</strong> Label the dimensions in the position equation. Remove a factor of time and have students spot the mismatch.</li>
+      <li><strong>6:00–11:00.</strong> Draw the velocity triangle, compute speed and heading, and flip one component to illustrate the quadrant check.</li>
+      <li><strong>11:00–15:00.</strong> Show the meter and centimeter tables side by side. Overlay the converted paths and ask which physical quantities stayed the same.</li>
+    </ol>
+  </details>
+  <p><a class="action" href="../worksheets/undergraduate/02/week-01.pdf">Open Week 1 problem set</a></p>
+</main>
+<footer><div class="wrap footer-content"><a class="brand" href="../"><img class="brand-shield" src="../assets/f3-shield.png" width="64" height="64" alt=""><span class="brand-text"><strong aria-hidden="true">F3</strong><span>Florida Future Foundation</span></span></a><a href="../undergraduate.html#term-2">Return to 9101 Classical Physics I</a></div></footer>
+</body>
+</html>

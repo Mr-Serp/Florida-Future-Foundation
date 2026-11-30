@@ -43,9 +43,9 @@ const readingPlans = {
     reading: ['Carroll §1.3', 'Carroll §1.3', 'Carroll §§1.6–1.8', 'Carroll §2.1', 'Carroll §§2.2, 3.1–3.2', 'Carroll §§3.2–3.3', 'Carroll §§3.4, 3.8–3.9', 'Carroll §§5.4–5.5', 'Carroll §§5.4–5.5', 'Carroll §§5.4–5.5', 'Carroll §§5.4–5.5', 'Carroll §§8.1–8.4', 'Capstone extension', 'Capstone extension'],
   },
   'graduate-3': {
-    intro: 'The core follows Flournoy’s PHGN 418 sequence and Carroll’s Spacetime and Geometry, from Lorentz geometry and Einstein’s equations through black holes and cosmology. Reissner–Nordström is a PhyNXT extension for the graduate research track.',
+    intro: 'The core follows Flournoy’s PHGN 418 sequence and Carroll’s Spacetime and Geometry, from Lorentz geometry and Einstein’s equations through black holes and cosmology. Reissner–Nordström is an F3 extension for the graduate research track.',
     dedication: true,
     resources: grResources,
-    reading: ['Carroll §§1.2–1.8', 'Carroll §§1.9, 2.1', 'Carroll §§2.2–2.4, 3.1', 'Carroll §§3.2–3.4', 'Carroll §§3.6–3.7', 'Carroll §§3.8–3.9', 'Carroll §§4.1–4.2', 'Carroll §§5.1–5.2', 'Carroll §§5.4–5.5', 'Carroll §§5.3, 5.6–5.7', 'Carroll §6.6', 'Carroll §9.5', 'Carroll Ch. 8', 'PhyNXT extension · Einstein–Maxwell baseline'],
+    reading: ['Carroll §§1.2–1.8', 'Carroll §§1.9, 2.1', 'Carroll §§2.2–2.4, 3.1', 'Carroll §§3.2–3.4', 'Carroll §§3.6–3.7', 'Carroll §§3.8–3.9', 'Carroll §§4.1–4.2', 'Carroll §§5.1–5.2', 'Carroll §§5.4–5.5', 'Carroll §§5.3, 5.6–5.7', 'Carroll §6.6', 'Carroll §9.5', 'Carroll Ch. 8', 'F3 extension · Einstein–Maxwell baseline'],
   },
 };
