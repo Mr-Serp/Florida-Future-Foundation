@@ -9,6 +9,7 @@ import {
   plannedArtificialIntelligenceAndCybersecurity, plannedGameDesign,
 } from './planned-science-courses.mjs';
 import {catalogTestOuts} from './catalog-test-outs.mjs';
+import {degreePaths, xenobiologyYears} from './degree-paths.mjs';
 
 const problemSets = JSON.parse(execFileSync(process.execPath, [
   fileURLToPath(new URL('./build-weekly-problem-sets.mjs', import.meta.url)), '--json',
@@ -200,10 +201,12 @@ const schools = [
 ];
 const schoolTitle = school => school.name + ' School of ' + school.field;
 const schoolUrl = school => '/schools/' + school.id + '.html';
+const degreeUrl = school => '/schools/' + school.id + '-degree-paths.html';
 const schoolCards = schools.map(school => `
   <article class="catalog-card">
     <h3><a href="${schoolUrl(school)}">${escape(schoolTitle(school))}</a></h3>
     <p>${escape(school.description)}</p>
+    <a href="${degreeUrl(school)}" aria-label="Degree paths for the ${escape(schoolTitle(school))}">Degree Paths</a>
   </article>`).join('');
 
 const pathCards = tracks.map(track => `
@@ -219,7 +222,7 @@ writeFileSync(new URL('course-of-study.html', dist), page('Course of Study',
   `<section class="wrap page-heading">
   <h1>Course of Study</h1>
   <p><a class="action" href="/courses.html">Browse all courses</a></p>
-  <p class="lede">Explore the academic schools and find undergraduate and graduate courses.</p>
+  <p class="lede">Explore the academic schools, proposed degree paths, and undergraduate and graduate courses.</p>
 </section>
 <section class="wrap catalog" aria-labelledby="schools">
   <h2 id="schools">Schools</h2>
@@ -417,9 +420,85 @@ const facultyCourses = {
   },
 };
 
+const degreeCourses = new Map(directory.flatMap(course => [[course.id, course], [course.number, course]]));
+const degreePlanLinks = {
+  '/graduate.html': 'Graduate Quantum Gravity study plan',
+  '/graduate-optics.html': 'Graduate Optics & Precision Metrology study plan',
+  '#xenobiology': 'Four-year Xenobiology plan',
+};
+
+function degreeCourseLinks(references) {
+  return references.map(reference => {
+    if (Object.hasOwn(degreePlanLinks, reference)) {
+      return `<a href="${reference}">${escape(degreePlanLinks[reference])}</a>`;
+    }
+    const course = degreeCourses.get(reference);
+    if (!course) throw new Error('Unknown degree path course: ' + reference);
+    return `<a href="${course.url}">${escape(course.title)}</a>${course.available ? '' : ' (outline)'}`;
+  }).join(' · ');
+}
+
+function degreeLevel(level, label, programs) {
+  return `<section class="course-group" aria-labelledby="${level}">
+    <h2 id="${level}">${label}</h2>
+    <div class="degree-grid">${programs.map(([title, core, concentrations]) => `
+      <article class="catalog-card">
+        <h3>${escape(title)}</h3>
+        <p>${escape(core)}</p>
+        <ul class="degree-concentrations">${concentrations.map(([name, summary, references]) => `
+          <li>
+            <h4>${escape(title)} - ${escape(name)}</h4>
+            <p>${escape(summary)}</p>
+            <p class="note">${degreeCourseLinks(references)}</p>
+          </li>`).join('')}
+        </ul>
+      </article>`).join('')}
+    </div>
+  </section>`;
+}
+
+function xenobiologyPlan() {
+  return `<section class="course-group" aria-labelledby="xenobiology">
+    <h2 id="xenobiology">B.Sc. Biology - Xenobiology</h2>
+    <p>This proposed four-year concentration uses xenobiology in the astrobiology sense: the study of environments where life might exist and how we would recognize evidence of it. Students use Earth life, geology, and chemistry as the basis for evaluating testable hypotheses about other worlds.</p>
+    <ol class="degree-grid degree-years">${xenobiologyYears.map(([title, study, milestone, references], index) => `
+      <li class="catalog-card">
+        <h3>Year ${index + 1} · ${escape(title)}</h3>
+        <p>${escape(study)}</p>
+        <p><strong>Milestone.</strong> ${escape(milestone)}</p>
+        <p class="note">${degreeCourseLinks(references)}</p>
+      </li>`).join('')}
+    </ol>
+    <section class="box">
+      <h3>Sample capstone · Can a spectrum distinguish life from chemistry?</h3>
+      <p>Use published or simulated spectra to compare a candidate biosignature against plausible nonbiological explanations. Model measurement uncertainty, check how results change under different assumptions, and explain what additional data would help distinguish the alternatives.</p>
+      <p><a href="https://astrobiology.nasa.gov/education/primer0/">NASA Astrobiology Primer</a> · <a href="https://astrobiology.nasa.gov/careers-employment-courses/">NASA directory of astrobiology programs</a></p>
+    </section>
+  </section>`;
+}
+
+function degreePage(school) {
+  const {undergraduate, graduate} = degreePaths[school.id];
+  const hasXenobiology = school.id === 'biology';
+  return page('Degree Paths · ' + schoolTitle(school), 'Proposed degree paths and concentrations for the ' + schoolTitle(school) + '.', `
+<div class="wrap breadcrumbs"><nav aria-label="Breadcrumb"><a href="/course-of-study.html#schools">Schools</a><a href="${schoolUrl(school)}">${escape(schoolTitle(school))}</a></nav></div>
+<section class="wrap page-heading course-heading">
+  <h1>Degree Paths</h1>
+  <p class="lede">${escape(schoolTitle(school))}</p>
+  <p>These proposed degree titles and concentrations are curriculum plans. F3 does not offer enrollment, academic credit, or degrees for these paths. Linked courses are study resources. Courses marked “outline” are under construction.</p>
+  <nav class="reference-nav" aria-label="Jump to degree paths"><a href="#undergraduate">Undergraduate</a><a href="#graduate">Graduate</a>${hasXenobiology ? '<a href="#xenobiology">Xenobiology plan</a>' : ''}</nav>
+</section>
+<div class="wrap catalog">
+  ${degreeLevel('undergraduate', 'Undergraduate', undergraduate)}
+  ${hasXenobiology ? xenobiologyPlan() : ''}
+  ${degreeLevel('graduate', 'Graduate', graduate)}
+</div>`);
+}
+
 mkdirSync(new URL('schools/', dist), {recursive: true});
 for (const school of schools) {
   const subjectCourses = directory.filter(course => String(course.number).startsWith(school.prefix));
+  writeFileSync(new URL(degreeUrl(school).slice(1), dist), degreePage(school));
   const facultyUrl = '/schools/' + school.id + '-faculty.html';
   const facultyCourse = facultyCourses[school.id];
   const links = school.id === 'physics'
@@ -433,7 +512,7 @@ for (const school of schools) {
   <h1>${escape(schoolTitle(school))}</h1>
   <p class="lede">${escape(school.description)}</p>
 ${links}
-  <p><a class="quiet" href="${facultyUrl}">View faculty</a></p>
+  <div class="link-row school-links"><a class="action" href="${degreeUrl(school)}">Degree Paths</a><a href="${facultyUrl}">View faculty</a></div>
 </section>
 <div class="wrap catalog">
   <aside class="box">

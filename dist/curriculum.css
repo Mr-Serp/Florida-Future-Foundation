@@ -324,3 +324,22 @@ footer { border-block-start: 1px solid var(--line); border-block-end: 0; padding
 @media (min-width: 761px) {
   .school-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.school-links { margin-block-start: 1rem; }
+.degree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 1rem;
+}
+.degree-grid h3 { margin-block-start: 0; }
+.degree-concentrations, .degree-years {
+  padding: 0;
+  list-style: none;
+}
+.degree-concentrations li {
+  border-block-start: 1px solid var(--line);
+  padding-block: .85rem;
+}
+.degree-concentrations h4, .degree-concentrations p {
+  margin-block: 0 .3rem;
+}
